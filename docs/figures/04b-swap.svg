@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="398" viewBox="0 0 800 398" role="img" aria-label="同一对落点，轴心与移动球互换，方向从一百六十九点六度变成负十点四度" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>同一对落点，轴心与移动球互换，方向从一百六十九点六度变成负十点四度</title>
+<rect width="800" height="398" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">04 B</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">同一瞬间，换的是轴心</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="400,100 400,335" stroke="#515459" fill="none" stroke-width="2"/>
+<text x="203" y="130" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">换轴前</text>
+<polyline points="55.3,194.72 353.4,249.5" stroke="#62656a" fill="none" stroke-width="31"/>
+<polyline points="281.37,236.26 137.83,209.91" stroke="#cdd1d5" fill="none" stroke-width="3.8"/>
+<polygon fill="#cdd1d5" points="127.13,207.95 144.37,202.65 141.37,219.02"/>
+<circle cx="311.36" cy="241.76" r="22" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="311.36" cy="241.76" r="16" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="97.14" cy="202.44" r="17" fill="#f7c983" stroke="#383a3e" stroke-width="3"/>
+<text x="311.36" y="205.76" fill="#97e2c0" font-size="21" text-anchor="middle" font-weight="400">轴心</text>
+<text x="97.14" y="251.44" fill="#f7c983" font-size="21" text-anchor="middle" font-weight="400">移动球</text>
+<text x="203" y="347" fill="#edf0f1" font-size="28" text-anchor="middle" font-weight="400">169.6°</text>
+<text x="597" y="130" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">换轴后</text>
+<polyline points="449.3,194.72 747.4,249.5" stroke="#62656a" fill="none" stroke-width="31"/>
+<polyline points="521.13,207.95 664.67,234.29" stroke="#cdd1d5" fill="none" stroke-width="3.8"/>
+<polygon fill="#cdd1d5" points="675.37,236.26 658.13,241.55 661.14,225.19"/>
+<circle cx="491.14" cy="202.44" r="22" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="491.14" cy="202.44" r="16" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="705.36" cy="241.76" r="17" fill="#f7c983" stroke="#383a3e" stroke-width="3"/>
+<text x="491.14" y="166.44" fill="#97e2c0" font-size="21" text-anchor="middle" font-weight="400">轴心</text>
+<text x="705.36" y="290.76" fill="#f7c983" font-size="21" text-anchor="middle" font-weight="400">移动球</text>
+<text x="597" y="347" fill="#edf0f1" font-size="28" text-anchor="middle" font-weight="400">−10.4°</text>
+</svg>

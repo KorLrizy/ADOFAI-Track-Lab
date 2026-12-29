@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -415,6 +468,50 @@ nav {
 </style></head><body data-demo="triangle"><main class="lesson"><header><a href="../index.html">← 轨道研究室</a><a href="04-pivot.html" download>保存本章 HTML ↓</a></header><div class="eyebrow">04　/　案例 04:18</div><h1>4:18｜轨道在转，假球为什么不滑走？</h1><div class="columns"><section class="lab"><div id="board" role="img" aria-label="三角轨道与双球换轴交互图"></div><noscript>请使用支持 JavaScript 的浏览器打开。</noscript><div id="status"></div><div id="controls"></div><p class="hint">青色是轴心，金色是移动球。关掉补偿可观察未跟随背景的误差。</p></section><article><p>点「换轴前」与「换轴后」，观察青球和金球。<strong>两个位置没变，变的是谁充当轴心。</strong> 演示刻意分色，原作两颗假球同为白色。再点「关闭补偿」观察两段交界处的跳动。</p>
 <h2>先区分两个旋转中心</h2>
 <p>在 <a href="https://www.youtube.com/watch?v=ImHu3mvX4Hg&t=258s">1KXYZ∅ 4:18 附近</a>，外圈的假砖围绕整个图形中心 C 转，移动球则围绕当前砖心 A 转。内圈玩家实际操作的轨道与这两个动画分开计算。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：三角轨道的两个旋转中心：十字 C 是图形中心，绿圈 A 是脚下砖心，黄球 B 绕 A 旋转" data-file="04a-centers.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="三角形绕中心 C 转，移动球 B 绕随轨道移动的轴心 A 转" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>三角形绕中心 C 转，移动球 B 绕随轨道移动的轴心 A 转</title>
+<rect width="800" height="520" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">04 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">一个图形，两个旋转中心</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="191.08,397.01 273.2,410.07 355.33,423.14 407.71,358.55 377.96,280.89 348.21,203.23 318.47,125.58 236.34,112.51 183.96,177.1 131.58,241.69 79.2,306.28 108.95,383.94 191.08,397.01" stroke="#62656a" fill="none" stroke-width="23"/>
+<polyline points="191.08,397.01 273.2,410.07 355.33,423.14 407.71,358.55 377.96,280.89 348.21,203.23 318.47,125.58 236.34,112.51 183.96,177.1 131.58,241.69 79.2,306.28 108.95,383.94 191.08,397.01" stroke="#aeb4b9" fill="none" stroke-width="4.14"/>
+<circle cx="191.08" cy="397.01" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="273.2" cy="410.07" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="355.33" cy="423.14" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="407.71" cy="358.55" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="377.96" cy="280.89" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="348.21" cy="203.23" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="318.47" cy="125.58" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="236.34" cy="112.51" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="183.96" cy="177.1" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="131.58" cy="241.69" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="79.2" cy="306.28" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="108.95" cy="383.94" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<polyline points="251,285 273.2,410.05" stroke="#aeb4b9" fill="none" stroke-width="2" stroke-dasharray="6 7"/>
+<circle cx="273.2" cy="410.05" r="83.16" fill="none" stroke="#f7c983" stroke-width="2" stroke-dasharray="5 7"/>
+<polyline points="273.2,410.05 303.06,332.43" stroke="#f7c983" fill="none" stroke-width="3"/>
+<polyline points="190.71,258.16 192.19,255.04 193.84,252 195.65,249.05 197.6,246.21 199.71,243.46 201.95,240.84 204.33,238.33 206.84,235.95 209.46,233.71 212.21,231.6 215.05,229.65 218,227.84 221.04,226.19 224.16,224.71 227.35,223.38 230.6,222.23 233.92,221.25 237.28,220.44 240.68,219.81 244.1,219.36 247.55,219.09 251,219 254.45,219.09 257.9,219.36 261.32,219.81 264.72,220.44 268.08,221.25 271.4,222.23 274.65,223.38 277.84,224.71 280.96,226.19 284,227.84 286.95,229.65 289.79,231.6 292.54,233.71 295.16,235.95 297.67,238.33 300.05,240.84 302.29,243.46 304.4,246.21 304.69,246.63" stroke="#97e2c0" fill="none" stroke-width="3"/>
+<polygon fill="#97e2c0" points="306.35,249.05 294.41,242.7 304.7,235.63"/>
+<polyline points="244,285 258,285" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="251,278 251,292" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<circle cx="303.06" cy="332.43" r="12" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<circle cx="273.2" cy="410.05" r="17" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="273.2" cy="410.05" r="11" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<polyline points="484,175 438,175 402,223 262,281" stroke="#cdd1d5" fill="none" stroke-width="2.2"/>
+<circle cx="262" cy="281" r="4" fill="#cdd1d5" stroke="#cdd1d5" stroke-width="1"/>
+<text x="500" y="175" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">C · 整体中心</text>
+<text x="500" y="207" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">轨道绕 C 顺时针转</text>
+<polyline points="484,284 440,284 319.06,327.43" stroke="#f7c983" fill="none" stroke-width="2.2"/>
+<circle cx="319.06" cy="327.43" r="4" fill="#f7c983" stroke="#f7c983" stroke-width="1"/>
+<text x="500" y="288" fill="#f7c983" font-size="24" text-anchor="start" font-weight="400">B · 移动球</text>
+<text x="500" y="320" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">绕 A 转，半径 1.98</text>
+<polyline points="484,407 445,407 294.2,412.05" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="294.2" cy="412.05" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="500" y="412" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">A · 脚下的砖心</text>
+<text x="500" y="444" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">它跟轨道一起移动</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>先看虚线 <strong>C → A</strong>：它决定脚下的砖现在在哪里。再看实线 <strong>A → B</strong>：它决定另一颗球相对这块砖的方向。只给双球加角度而不移动 A，球就会逐渐离开脚下的轨道。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -483,7 +580,36 @@ B = A + r (cos(β+φ), sin(β+φ))
 <td>167.2°</td>
 </tr>
 </tbody></table></div>
-<p>换轴时把新轴心放在旧移动球位置，再把方向反转 180°。例如 <code>169.6 − 180 = −10.4</code>。两个零时长设置应在下一段插值之前执行。不要随便把运动终点化到 0–360°：插值所需的转向与完整圈数可能因此改变。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：换轴局部对照：左侧的移动球变成新轴心，右侧的轴心变成移动球，连线方向反转一百八十度" data-file="04b-swap.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="398" viewBox="0 0 800 398" role="img" aria-label="同一对落点，轴心与移动球互换，方向从一百六十九点六度变成负十点四度" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>同一对落点，轴心与移动球互换，方向从一百六十九点六度变成负十点四度</title>
+<rect width="800" height="398" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">04 B</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">同一瞬间，换的是轴心</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="400,100 400,335" stroke="#515459" fill="none" stroke-width="2"/>
+<text x="203" y="130" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">换轴前</text>
+<polyline points="55.3,194.72 353.4,249.5" stroke="#62656a" fill="none" stroke-width="31"/>
+<polyline points="281.37,236.26 137.83,209.91" stroke="#cdd1d5" fill="none" stroke-width="3.8"/>
+<polygon fill="#cdd1d5" points="127.13,207.95 144.37,202.65 141.37,219.02"/>
+<circle cx="311.36" cy="241.76" r="22" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="311.36" cy="241.76" r="16" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="97.14" cy="202.44" r="17" fill="#f7c983" stroke="#383a3e" stroke-width="3"/>
+<text x="311.36" y="205.76" fill="#97e2c0" font-size="21" text-anchor="middle" font-weight="400">轴心</text>
+<text x="97.14" y="251.44" fill="#f7c983" font-size="21" text-anchor="middle" font-weight="400">移动球</text>
+<text x="203" y="347" fill="#edf0f1" font-size="28" text-anchor="middle" font-weight="400">169.6°</text>
+<text x="597" y="130" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">换轴后</text>
+<polyline points="449.3,194.72 747.4,249.5" stroke="#62656a" fill="none" stroke-width="31"/>
+<polyline points="521.13,207.95 664.67,234.29" stroke="#cdd1d5" fill="none" stroke-width="3.8"/>
+<polygon fill="#cdd1d5" points="675.37,236.26 658.13,241.55 661.14,225.19"/>
+<circle cx="491.14" cy="202.44" r="22" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="491.14" cy="202.44" r="16" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="705.36" cy="241.76" r="17" fill="#f7c983" stroke="#383a3e" stroke-width="3"/>
+<text x="491.14" y="166.44" fill="#97e2c0" font-size="21" text-anchor="middle" font-weight="400">轴心</text>
+<text x="705.36" y="290.76" fill="#f7c983" font-size="21" text-anchor="middle" font-weight="400">移动球</text>
+<text x="597" y="347" fill="#edf0f1" font-size="28" text-anchor="middle" font-weight="400">−10.4°</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>图中两帧之间经过了 <strong>0 拍</strong>。先盯住左边那块砖：换轴前它承接黄球，换轴后它托住绿圈。两球没有沿着箭头跑一遍，箭头表示的是<strong>从轴心指向另一颗球的方向</strong>。</p>
+<p>换轴时把新轴心放在旧移动球位置，再把方向反转 180°。例如 <code>169.6 − 180 = −10.4</code>。零时长设置应在下一段插值之前执行。不要随便把运动终点化到 0–360°：插值所需的转向与完整圈数可能因此改变。</p>
 <h2>如何验证，而不是只看起来差不多？</h2>
 <ol>
 <li>把各段起始轴心逆旋转回局部坐标，与最近砖心比较。</li>
@@ -491,8 +617,66 @@ B = A + r (cos(β+φ), sin(β+φ))
 <li>用终点轴心加上长 1.98 的方向向量，与下一段零时长事件的位置比较。</li>
 </ol>
 <p>在所分析版本的 31 组运动中，以上关键点最大偏差约 <code>1.27 × 10⁻⁶</code> 格，最后一组无后继换轴。前 30 组为规则运动；末组写了 4 拍、相对转角 480°，属于收尾，不能当作普通循环的一步。这里按事件参数核算，不推断收尾变速后的实播时间。</p>
-<p><strong>关键点对齐不代表帧帧严格重合。</strong> 原谱用线性位移沿弦近似圆弧。半径 ρ、转角 Δ 时，中点偏差约为 <code>ρ(1 − cos(Δ/2))</code>。若背景转太快，可细分关键帧。若外圈角速度本身变化，就用真实的 <code>φ(t₁) − φ(t₀)</code> 补偿。</p>
-<nav><a href="03-curves.html">← 上一章</a><a href="05-loop.html">下一章：十瓣雪花的八组循环 →</a></nav></article></div></main><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
+<p><strong>关键点对齐不代表帧帧严格重合。</strong> 原谱用线性位移沿弦近似圆弧。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：把轴心轨迹局部放大：绿色是真实圆弧，黄色是线性插值走的弦，白箭头是中点偏差" data-file="04c-chord.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="424" viewBox="0 0 800 424" role="img" aria-label="线性插值沿弦移动，中点离中心更近，圆弧和弦只在端点严格重合" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>线性插值沿弦移动，中点离中心更近，圆弧和弦只在端点严格重合</title>
+<rect width="800" height="424" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">04 C</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">局部放大：直线插值会向内偏</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="140.84,237.09 155.57,224.05 170.95,211.79 186.94,200.35 203.5,189.75 220.59,180.02 238.16,171.19 256.17,163.27 274.56,156.3 293.28,150.29 312.29,145.26 331.54,141.22 350.97,138.18 370.53,136.14 390.17,135.13 409.83,135.13 429.47,136.14 449.03,138.18 468.46,141.22 487.71,145.26 506.72,150.29 525.44,156.3 543.83,163.27 561.84,171.19 579.41,180.02 596.5,189.75 613.06,200.35 629.05,211.79 644.43,224.05 659.16,237.09" stroke="#97e2c0" fill="none" stroke-width="5"/>
+<polyline points="140.84,237.09 659.16,237.09" stroke="#f7c983" fill="none" stroke-width="4"/>
+<polyline points="140.84,237.09 249.69,353.81" stroke="#62656a" fill="none" stroke-width="2" stroke-dasharray="6 6"/>
+<polyline points="659.16,237.09 550.31,353.81" stroke="#62656a" fill="none" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="140.84" cy="237.09" r="9" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="659.16" cy="237.09" r="9" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="400" cy="237.09" r="6" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<circle cx="400" cy="135" r="6" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<polyline points="400,148 400,219.29" stroke="#cdd1d5" fill="none" stroke-width="2.5"/>
+<polygon fill="#cdd1d5" points="400,226.09 394.8,216.09 405.2,216.09"/>
+<text x="422" y="203" fill="#edf0f1" font-size="22" text-anchor="start" font-weight="400">中点偏差</text>
+<text x="400" y="116" fill="#97e2c0" font-size="22" text-anchor="middle" font-weight="400">理想圆弧</text>
+<text x="400" y="289" fill="#f7c983" font-size="22" text-anchor="middle" font-weight="400">线性位移</text>
+<text x="400" y="380" fill="#aeb4b9" font-size="21" text-anchor="middle" font-weight="400">角度经过放大，便于观察；两个端点始终重合。</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>这里量的是 <strong>A 绕 C 的轨迹</strong>，所以半径 ρ 是 <code>|CA|</code>，不是双球间距 1.98。转角 Δ 对应的中点偏差为 <code>ρ(1 − cos(Δ/2))</code>。本段 <code>ρ ≈ 3.0245</code>，背景在 1.5 拍中转 2.4°，偏差约 <strong>0.00066 格</strong>。若背景转得更快，可细分关键帧；角速度变化时用真实的 <code>φ(t₁) − φ(t₀)</code> 补偿。</p>
+<nav><a href="03-curves.html">← 上一章</a><a href="05-loop.html">下一章：十瓣雪花的八组循环 →</a></nav></article></div></main><script>// No network request is needed, even when the chapter is opened via file://.
+(() => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "viewer";
+  dialog.setAttribute("aria-label", "放大图解");
+  dialog.innerHTML = `<div class="row"><button data-zoom="1">适应</button><button data-zoom="1.5">1.5×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><button class="dismiss">关闭</button></div><div class="sheet" tabindex="0"></div>`;
+  document.body.append(dialog);
+  const sheet = dialog.querySelector(".sheet");
+  const scales = dialog.querySelectorAll("[data-zoom]");
+  function scale(factor) {
+    const x =
+      (sheet.scrollLeft + sheet.clientWidth / 2) / (sheet.scrollWidth || 1);
+    const y =
+      (sheet.scrollTop + sheet.clientHeight / 2) / (sheet.scrollHeight || 1);
+    sheet.firstElementChild.style.width = factor * 100 + "%";
+    sheet.scrollLeft = x * sheet.scrollWidth - sheet.clientWidth / 2;
+    sheet.scrollTop = y * sheet.scrollHeight - sheet.clientHeight / 2;
+    scales.forEach((b) =>
+      b.setAttribute("aria-pressed", Number(b.dataset.zoom) === factor),
+    );
+  }
+  scales.forEach((b) => (b.onclick = () => scale(Number(b.dataset.zoom))));
+  dialog.querySelector(".dismiss").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  document.querySelectorAll(".expand").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sheet.replaceChildren(b.querySelector("svg").cloneNode(true));
+        dialog.showModal();
+        scale(1);
+        sheet.scrollLeft = sheet.scrollTop = 0;
+      }),
+  );
+})();
+</script><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
 (()=>{
 'use strict';
 // Mathematical coordinates: +x right, +y up, angles in degrees.

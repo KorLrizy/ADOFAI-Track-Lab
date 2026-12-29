@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -413,14 +466,108 @@ nav {
   }
 }
 </style></head><body data-demo="snow"><main class="lesson"><header><a href="../index.html">← 轨道研究室</a><a href="06-snow.html" download>保存本章 HTML ↓</a></header><div class="eyebrow">06　/　设计实践</div><h1>从半瓣到整圈：不用删掉重画</h1><div class="columns"><section class="lab"><div id="board" role="img" aria-label="从半瓣拼出整圈交互图"></div><noscript>请使用支持 JavaScript 的浏览器打开。</noscript><div id="status"></div><div id="controls"></div><p class="hint">试着把第 7 段的角度改动 5°。粉色是联动段，金点是每瓣中间的顶点。</p></section><article><p>先调「半瓣第几段」，再微调角度。粉色标出所有会一起变化的段。青色是第一瓣。最后只改变瓣数，留意中心空白如何变化。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：霜翎八瓣全景与上方单瓣放大：从左接缝 A 沿白线到金色瓣尖，再沿绿线回到右接缝 B" data-file="06a-mirror.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="506" viewBox="0 0 800 506" role="img" aria-label="八瓣霜翎与单瓣放大，白色为镜像半瓣，绿色为原半瓣，金色为瓣尖" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>八瓣霜翎与单瓣放大，白色为镜像半瓣，绿色为原半瓣，金色为瓣尖</title>
+<rect width="800" height="506" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">06 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">从半瓣出发，再旋转复制</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="203.84,239.16 216,227 228.17,214.84 234.75,198.95 246.91,186.78 259.07,174.62 263.52,158.01 254.92,143.11 248.34,159 239.74,173.9 227.58,161.74 215.42,149.57 208.84,133.68 215.42,117.79 222,101.9 228.58,117.79 235.16,133.68 228.58,149.57 216.42,161.74 204.26,173.9 195.66,159 189.08,143.11 180.48,158.01 184.93,174.62 197.09,186.78 209.25,198.95 215.83,214.84 228,227 240.16,239.16" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="240.16,239.16 257.36,239.16 274.56,239.16 290.45,232.58 307.65,232.58 324.85,232.58 339.74,223.98 344.2,207.37 328.31,213.95 311.69,218.4 311.69,201.2 311.69,184 318.27,168.11 334.16,161.53 350.06,154.94 343.47,170.84 336.89,186.73 321,193.31 303.8,193.31 286.6,193.31 291.05,176.69 297.63,160.8 281.02,165.26 272.42,180.15 272.42,197.35 272.42,214.55 265.84,230.44 265.84,247.64 265.84,264.84" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="265.84,264.84 278,277 290.16,289.17 306.05,295.75 318.22,307.91 330.38,320.07 346.99,324.52 361.89,315.92 346,309.34 331.1,300.74 343.26,288.58 355.43,276.42 371.32,269.84 387.21,276.42 403.1,283 387.21,289.58 371.32,296.16 355.43,289.58 343.26,277.42 331.1,265.26 346,256.66 361.89,250.08 346.99,241.48 330.38,245.93 318.22,258.09 306.05,270.25 290.16,276.83 278,289 265.84,301.16" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="265.84,301.16 265.84,318.36 265.84,335.56 272.42,351.45 272.42,368.65 272.42,385.85 281.02,400.74 297.63,405.2 291.05,389.31 286.6,372.69 303.8,372.69 321,372.69 336.89,379.27 343.47,395.16 350.06,411.06 334.16,404.47 318.27,397.89 311.69,382 311.69,364.8 311.69,347.6 328.31,352.05 344.2,358.63 339.74,342.02 324.85,333.42 307.65,333.42 290.45,333.42 274.56,326.84 257.36,326.84 240.16,326.84" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="240.16,326.84 228,339 215.83,351.16 209.25,367.05 197.09,379.22 184.93,391.38 180.48,407.99 189.08,422.89 195.66,407 204.26,392.1 216.42,404.26 228.58,416.43 235.16,432.32 228.58,448.21 222,464.1 215.42,448.21 208.84,432.32 215.42,416.43 227.58,404.26 239.74,392.1 248.34,407 254.92,422.89 263.52,407.99 259.07,391.38 246.91,379.22 234.75,367.05 228.17,351.16 216,339 203.84,326.84" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="203.84,326.84 186.64,326.84 169.44,326.84 153.55,333.42 136.35,333.42 119.15,333.42 104.26,342.02 99.8,358.63 115.69,352.05 132.31,347.6 132.31,364.8 132.31,382 125.73,397.89 109.84,404.47 93.94,411.06 100.53,395.16 107.11,379.27 123,372.69 140.2,372.69 157.4,372.69 152.95,389.31 146.37,405.2 162.98,400.74 171.58,385.85 171.58,368.65 171.58,351.45 178.16,335.56 178.16,318.36 178.16,301.16" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="178.16,301.16 166,289 153.84,276.83 137.95,270.25 125.78,258.09 113.62,245.93 97.01,241.48 82.11,250.08 98,256.66 112.9,265.26 100.74,277.42 88.57,289.58 72.68,296.16 56.79,289.58 40.9,283 56.79,276.42 72.68,269.84 88.57,276.42 100.74,288.58 112.9,300.74 98,309.34 82.11,315.92 97.01,324.52 113.62,320.07 125.78,307.91 137.95,295.75 153.84,289.17 166,277 178.16,264.84" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="178.16,264.84 178.16,247.64 178.16,230.44 171.58,214.55 171.58,197.35 171.58,180.15 162.98,165.26 146.37,160.8 152.95,176.69 157.4,193.31 140.2,193.31 123,193.31 107.11,186.73 100.53,170.84 93.94,154.94 109.84,161.53 125.73,168.11 132.31,184 132.31,201.2 132.31,218.4 115.69,213.95 99.8,207.37 104.26,223.98 119.15,232.58 136.35,232.58 153.55,232.58 169.44,239.16 186.64,239.16 203.84,239.16" stroke="#62656a" fill="none" stroke-width="8"/>
+<polyline points="203.84,239.16 216,227 228.17,214.84 234.75,198.95 246.91,186.78 259.07,174.62 263.52,158.01 254.92,143.11 248.34,159 239.74,173.9 227.58,161.74 215.42,149.57 208.84,133.68 215.42,117.79 222,101.9 228.58,117.79 235.16,133.68 228.58,149.57 216.42,161.74 204.26,173.9 195.66,159 189.08,143.11 180.48,158.01 184.93,174.62 197.09,186.78 209.25,198.95 215.83,214.84 228,227 240.16,239.16" stroke="#97e2c0" fill="none" stroke-width="6"/>
+<circle cx="222" cy="101.9" r="6" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<polyline points="586,96 586,422" stroke="#aeb4b9" fill="none" stroke-width="1.8" stroke-dasharray="5 7"/>
+<polyline points="222,101.9 406,101.9 586,112" stroke="#aeb4b9" fill="none" stroke-width="1.6" stroke-dasharray="5 7"/>
+<polyline points="203.84,239.16 425,360 546.05,414" stroke="#aeb4b9" fill="none" stroke-width="1.6" stroke-dasharray="5 7"/>
+<polyline points="546.05,414 572.81,387.24 599.57,360.48 614.05,325.52 640.81,298.76 667.57,272 677.36,235.44 658.44,202.67 643.96,237.63 625.04,270.41 598.28,243.65 571.52,216.89 557.04,181.93 571.52,146.96 586,112" stroke="#cdd1d5" fill="none" stroke-width="8"/>
+<polyline points="586,112 600.48,146.96 614.96,181.93 600.48,216.89 573.72,243.65 546.96,270.41 528.04,237.63 513.56,202.67 494.64,235.44 504.43,272 531.19,298.76 557.95,325.52 572.43,360.48 599.19,387.24 625.95,414" stroke="#97e2c0" fill="none" stroke-width="8"/>
+<circle cx="546.05" cy="414" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="572.81" cy="387.24" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="599.57" cy="360.48" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="614.05" cy="325.52" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="640.81" cy="298.76" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="667.57" cy="272" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="677.36" cy="235.44" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="658.44" cy="202.67" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="643.96" cy="237.63" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="625.04" cy="270.41" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="598.28" cy="243.65" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="571.52" cy="216.89" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="557.04" cy="181.93" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="571.52" cy="146.96" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="586" cy="112" r="8" fill="#f7c983" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="600.48" cy="146.96" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="614.96" cy="181.93" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="600.48" cy="216.89" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="573.72" cy="243.65" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="546.96" cy="270.41" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="528.04" cy="237.63" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="513.56" cy="202.67" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="494.64" cy="235.44" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="504.43" cy="272" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="531.19" cy="298.76" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="557.95" cy="325.52" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="572.43" cy="360.48" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="599.19" cy="387.24" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<circle cx="625.95" cy="414" r="3.5" fill="#edf0f1" stroke="#383a3e" stroke-width="1.2"/>
+<polyline points="621.54,318.03 628.29,311.27" stroke="#f7c983" fill="none" stroke-width="3"/>
+<polygon fill="#f7c983" points="633.58,305.98 629.85,317.81 621.76,309.72"/>
+<polyline points="538.68,306.25 545.44,313" stroke="#f7c983" fill="none" stroke-width="3"/>
+<polygon fill="#f7c983" points="550.73,318.29 538.9,314.56 546.99,306.47"/>
+<circle cx="546.05" cy="414" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="625.95" cy="414" r="8" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<text x="524.05" y="424" fill="#edf0f1" font-size="24" text-anchor="middle" font-weight="400">A</text>
+<text x="646.95" y="424" fill="#97e2c0" font-size="24" text-anchor="middle" font-weight="400">B</text>
+<text x="223" y="487" fill="#edf0f1" font-size="22" text-anchor="middle" font-weight="400">8 瓣 · 224 步</text>
+<text x="585" y="477" fill="#97e2c0" font-size="22" text-anchor="middle" font-weight="400">镜像 14 步 ＋ 原半瓣 14 步</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>看右边的放大图。编辑时只需从金色瓣尖沿绿线画到 B。实际走轨时却从 A 出发，先逆序走过镜像那一半，再走绿线。<strong>左右按接缝和起点区分</strong>，线条在中间交叉时不交换颜色，也不增加落点。</p>
 <h2>为什么改一段后全图会动？</h2>
 <p>每瓣保存的是一串单位步的行进方向，而不是一串锁死的世界坐标。设从接缝 A 走到下一个接缝 B 的净位移是 D。要把一瓣顺时针旋转 <code>360°/n</code> 后和下一瓣拼起来，必须满足 <code>B = A + D = R A</code>，其中旋转中心设为原点。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：接缝局部：A 和 B 到中心等距，夹角 45°；从 A 指向 B 的绿色箭头代表一整瓣的净位移" data-file="06b-seam.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="445" viewBox="0 0 800 445" role="img" aria-label="接缝放大，起点 A 加上整瓣位移 D 等于 A 顺时针绕中心旋转四十五度" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>接缝放大，起点 A 加上整瓣位移 D 等于 A 顺时针绕中心旋转四十五度</title>
+<rect width="800" height="445" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">06 B</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">旋转一瓣，接缝 A 正好落在 B</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="159.96,144.52 243,345 326.04,144.52" stroke="#cdd1d5" fill="none" stroke-width="2.5" stroke-dasharray="6 7"/>
+<polyline points="243,345 443.48,261.96" stroke="#aeb4b9" fill="none" stroke-width="2" stroke-dasharray="6 7"/>
+<polyline points="159.96,144.52 301.57,144.52" stroke="#97e2c0" fill="none" stroke-width="4"/>
+<polygon fill="#97e2c0" points="311.09,144.52 297.09,151.8 297.09,137.24"/>
+<polyline points="326.04,144.52 426.18,244.66" stroke="#62656a" fill="none" stroke-width="4"/>
+<polygon fill="#62656a" points="432.91,251.39 417.87,246.64 428.16,236.34"/>
+<polyline points="194.78,228.59 200.94,226.23 207.21,224.19 213.59,222.48 220.04,221.11 226.55,220.08 233.11,219.39 239.7,219.04 246.3,219.04 252.89,219.39 259.45,220.08 265.96,221.11 272.41,222.48 278.79,224.19 285.06,226.23 285.98,226.58" stroke="#f7c983" fill="none" stroke-width="3.5"/>
+<polygon fill="#f7c983" points="291.22,228.59 277.78,230.12 282.25,218.47"/>
+<polyline points="141.12,153.4 151.29,148.33 161.71,143.8 172.35,139.82 183.19,136.41 194.19,133.56 205.32,131.3 216.55,129.62 227.86,128.53 239.21,128.03 250.57,128.13 261.91,128.83 273.2,130.11 284.41,131.99 295.5,134.45 306.44,137.48 317.22,141.09 327.79,145.25 338.13,149.96 348.2,155.21 357.99,160.97 367.47,167.24 376.6,174 385.36,181.23 393.74,188.9 401.7,197.01 409.23,205.52 416.3,214.41 422.9,223.66 429.01,233.24 434.6,243.12 439.67,253.29 444.2,263.71 448.18,274.35 451.59,285.19" stroke="#62656a" fill="none" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="159.96" cy="144.52" r="9" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="326.04" cy="144.52" r="10" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<circle cx="443.48" cy="261.96" r="7" fill="#aeb4b9" stroke="#383a3e" stroke-width="2"/>
+<polyline points="236,345 250,345" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="243,338 243,352" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<text x="243" y="107" fill="#97e2c0" font-size="23" text-anchor="middle" font-weight="400">位移 D</text>
+<text x="243" y="265" fill="#f7c983" font-size="24" text-anchor="middle" font-weight="400">45°</text>
+<text x="243" y="390" fill="#aeb4b9" font-size="23" text-anchor="middle" font-weight="400">中心 O</text>
+<text x="130.96" y="152.52" fill="#edf0f1" font-size="24" text-anchor="middle" font-weight="400">A</text>
+<text x="355.04" y="153.52" fill="#97e2c0" font-size="24" text-anchor="middle" font-weight="400">B</text>
+<text x="487" y="151" fill="#97e2c0" font-size="23" text-anchor="start" font-weight="400">沿轨道看</text>
+<text x="487" y="191" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="400">B = A + D</text>
+<text x="487" y="263" fill="#f7c983" font-size="23" text-anchor="start" font-weight="400">绕中心看</text>
+<text x="487" y="303" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="400">B = R(−45°) A</text>
+<text x="487" y="379" fill="#aeb4b9" font-size="21" text-anchor="start" font-weight="400">虚线是半径，不是轨道</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>把上图弯弯绕绕的 28 步暂时藏起来，只保留首尾两个点。绿色箭头的长度是<strong>起点到终点的直线距离</strong>，不是 28 格；金色弧线则显示绕中心从 A 转到 B 的角度。两种办法必须找到同一个 B。</p>
 <p>用 y 轴向上坐标系，将方程 <code>(R − I)A = D</code> 解开：</p>
 <pre><code class="language-text">u = 1 / (2 tan(π/n))
 Ax = −Dx/2 − u Dy
 Ay = −Dy/2 + u Dx
 </code></pre>
-<p>从 A 出发按方向累加单位向量，得到一瓣。其余各瓣按整数倍瓣距旋转复制。<strong>每次增删都会改变 D，于是接缝必须跟着重算</strong>。如果画布 y 轴朝下，先反转 y 再计算，或整套转换符号，不要只改一处。</p>
+<p>从 A 出发按方向累加单位向量，得到一瓣。其余各瓣按整数倍瓣距旋转复制。<strong>增删或调角后重新求 D；只要 D 变化，接缝就要重算。</strong> 如果画布 y 轴朝下，先反转 y 再计算，或整套转换符号，不要只改一处。</p>
 <h2>镜像与旋转是两种不同约束</h2>
 <p>先做半瓣：从上方瓣尖向内画，向下记作 0°，往右为正。设半瓣参数为 h，则在方向角「右为零、上为正」的约定下，右半段是 <code>h − 90°</code>。左半段需要镜像，还要把行进顺序反过来，故用 <code>reverse(90° − h)</code>。两半首尾拼接后再做旋转复制。</p>
 <div class="table"><table>
@@ -455,7 +602,43 @@ Ay = −Dy/2 + u Dx
 </ol>
 <h2>小练习</h2>
 <p>从「冰芽」的 8 瓣 × 8 步开始，开启镜像后插一次，应得到 80 步；撤销后关闭镜像再插一次，应得到 72 步。两次都能闭合，但留白和方向感不同。判断时先看纯色图，再放回实际轨道宽度和球的轨迹。</p>
-<nav><a href="05-loop.html">← 上一章</a><a href="../index.html">全部实验 →</a></nav></article></div></main><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
+<nav><a href="05-loop.html">← 上一章</a><a href="../index.html">全部实验 →</a></nav></article></div></main><script>// No network request is needed, even when the chapter is opened via file://.
+(() => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "viewer";
+  dialog.setAttribute("aria-label", "放大图解");
+  dialog.innerHTML = `<div class="row"><button data-zoom="1">适应</button><button data-zoom="1.5">1.5×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><button class="dismiss">关闭</button></div><div class="sheet" tabindex="0"></div>`;
+  document.body.append(dialog);
+  const sheet = dialog.querySelector(".sheet");
+  const scales = dialog.querySelectorAll("[data-zoom]");
+  function scale(factor) {
+    const x =
+      (sheet.scrollLeft + sheet.clientWidth / 2) / (sheet.scrollWidth || 1);
+    const y =
+      (sheet.scrollTop + sheet.clientHeight / 2) / (sheet.scrollHeight || 1);
+    sheet.firstElementChild.style.width = factor * 100 + "%";
+    sheet.scrollLeft = x * sheet.scrollWidth - sheet.clientWidth / 2;
+    sheet.scrollTop = y * sheet.scrollHeight - sheet.clientHeight / 2;
+    scales.forEach((b) =>
+      b.setAttribute("aria-pressed", Number(b.dataset.zoom) === factor),
+    );
+  }
+  scales.forEach((b) => (b.onclick = () => scale(Number(b.dataset.zoom))));
+  dialog.querySelector(".dismiss").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  document.querySelectorAll(".expand").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sheet.replaceChildren(b.querySelector("svg").cloneNode(true));
+        dialog.showModal();
+        scale(1);
+        sheet.scrollLeft = sheet.scrollTop = 0;
+      }),
+  );
+})();
+</script><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
 (()=>{
 'use strict';
 // Mathematical coordinates: +x right, +y up, angles in degrees.

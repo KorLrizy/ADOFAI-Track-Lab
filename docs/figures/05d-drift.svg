@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="526" viewBox="0 0 800 526" role="img" aria-label="以起始半径为基准，顺时针三十六度的瓣距再加九度背景转动" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>以起始半径为基准，顺时针三十六度的瓣距再加九度背景转动</title>
+<rect width="800" height="526" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 D</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">一组走完，为什么画面转过了 45°？</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="93,412 288.02,133.49" stroke="#cdd1d5" fill="none" stroke-width="3"/>
+<polyline points="93,412 414.48,301.31" stroke="#97e2c0" fill="none" stroke-width="3" stroke-dasharray="8 7"/>
+<polyline points="93,412 427.83,352.96" stroke="#f7c983" fill="none" stroke-width="3"/>
+<polyline points="288.02,133.49 302.32,144.08 316.06,155.4 329.18,167.42 341.66,180.12 353.46,193.45 364.54,207.38 374.87,221.87 384.44,236.89 393.2,252.38 401.14,268.31 408.24,284.63 414.48,301.31 419.83,318.28 424.29,335.52 427.83,352.96" stroke="#62656a" fill="none" stroke-width="2" stroke-dasharray="4 7"/>
+<polyline points="189.93,273.56 197.05,278.83 203.87,284.45 210.4,290.43 216.6,296.74 222.46,303.37 227.97,310.29 233.11,317.5 237.86,324.96 242.22,332.66 246.17,340.58 249.69,348.69 250.16,349.93" stroke="#97e2c0" fill="none" stroke-width="3.5"/>
+<polygon fill="#97e2c0" points="252.79,356.98 241.91,347.17 254.57,342.43"/>
+<polyline points="337.89,327.68 340.01,334.12 341.97,340.61 343.75,347.15 345.36,353.74 346.8,360.36 346.99,361.36" stroke="#f7c983" fill="none" stroke-width="4"/>
+<polygon fill="#f7c983" points="348.07,367.03 339,355.51 352.28,352.99"/>
+<circle cx="93" cy="412" r="6" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="288.02" cy="133.49" r="9" fill="#cdd1d5" stroke="#383a3e" stroke-width="2"/>
+<circle cx="414.48" cy="301.31" r="9" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<circle cx="427.83" cy="352.96" r="9" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="189" y="348" fill="#97e2c0" font-size="23" text-anchor="middle" font-weight="400">36°</text>
+<text x="299" y="426" fill="#f7c983" font-size="23" text-anchor="start" font-weight="400">再转 9°</text>
+<polyline points="441.83,352.96 463,353 478,368" stroke="#f7c983" fill="none" stroke-width="2.2"/>
+<circle cx="478" cy="368" r="4" fill="#f7c983" stroke="#f7c983" stroke-width="1"/>
+<text x="494" y="377" fill="#f7c983" font-size="24" text-anchor="start" font-weight="400">屏幕中的下一组</text>
+<text x="494" y="411" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">合计顺时针 45°</text>
+<polyline points="426.48,298.31 466,260 478,260" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="478" cy="260" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="494" y="266" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">固定背景的下一瓣</text>
+<text x="494" y="300" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">一瓣占 360° ÷ 10</text>
+<polyline points="302.02,133.49 478,134" stroke="#cdd1d5" fill="none" stroke-width="2.2"/>
+<circle cx="478" cy="134" r="4" fill="#cdd1d5" stroke="#cdd1d5" stroke-width="1"/>
+<text x="494" y="142" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">起始方向</text>
+<text x="93" y="457" fill="#aeb4b9" font-size="23" text-anchor="middle" font-weight="400">中心</text>
+</svg>

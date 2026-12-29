@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-label="三角形绕中心 C 转，移动球 B 绕随轨道移动的轴心 A 转" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>三角形绕中心 C 转，移动球 B 绕随轨道移动的轴心 A 转</title>
+<rect width="800" height="520" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">04 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">一个图形，两个旋转中心</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="191.08,397.01 273.2,410.07 355.33,423.14 407.71,358.55 377.96,280.89 348.21,203.23 318.47,125.58 236.34,112.51 183.96,177.1 131.58,241.69 79.2,306.28 108.95,383.94 191.08,397.01" stroke="#62656a" fill="none" stroke-width="23"/>
+<polyline points="191.08,397.01 273.2,410.07 355.33,423.14 407.71,358.55 377.96,280.89 348.21,203.23 318.47,125.58 236.34,112.51 183.96,177.1 131.58,241.69 79.2,306.28 108.95,383.94 191.08,397.01" stroke="#aeb4b9" fill="none" stroke-width="4.14"/>
+<circle cx="191.08" cy="397.01" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="273.2" cy="410.07" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="355.33" cy="423.14" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="407.71" cy="358.55" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="377.96" cy="280.89" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="348.21" cy="203.23" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="318.47" cy="125.58" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="236.34" cy="112.51" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="183.96" cy="177.1" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="131.58" cy="241.69" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="79.2" cy="306.28" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<circle cx="108.95" cy="383.94" r="4" fill="#cdd1d5" stroke="#62656a" stroke-width="1"/>
+<polyline points="251,285 273.2,410.05" stroke="#aeb4b9" fill="none" stroke-width="2" stroke-dasharray="6 7"/>
+<circle cx="273.2" cy="410.05" r="83.16" fill="none" stroke="#f7c983" stroke-width="2" stroke-dasharray="5 7"/>
+<polyline points="273.2,410.05 303.06,332.43" stroke="#f7c983" fill="none" stroke-width="3"/>
+<polyline points="190.71,258.16 192.19,255.04 193.84,252 195.65,249.05 197.6,246.21 199.71,243.46 201.95,240.84 204.33,238.33 206.84,235.95 209.46,233.71 212.21,231.6 215.05,229.65 218,227.84 221.04,226.19 224.16,224.71 227.35,223.38 230.6,222.23 233.92,221.25 237.28,220.44 240.68,219.81 244.1,219.36 247.55,219.09 251,219 254.45,219.09 257.9,219.36 261.32,219.81 264.72,220.44 268.08,221.25 271.4,222.23 274.65,223.38 277.84,224.71 280.96,226.19 284,227.84 286.95,229.65 289.79,231.6 292.54,233.71 295.16,235.95 297.67,238.33 300.05,240.84 302.29,243.46 304.4,246.21 304.69,246.63" stroke="#97e2c0" fill="none" stroke-width="3"/>
+<polygon fill="#97e2c0" points="306.35,249.05 294.41,242.7 304.7,235.63"/>
+<polyline points="244,285 258,285" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="251,278 251,292" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<circle cx="303.06" cy="332.43" r="12" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<circle cx="273.2" cy="410.05" r="17" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="273.2" cy="410.05" r="11" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<polyline points="484,175 438,175 402,223 262,281" stroke="#cdd1d5" fill="none" stroke-width="2.2"/>
+<circle cx="262" cy="281" r="4" fill="#cdd1d5" stroke="#cdd1d5" stroke-width="1"/>
+<text x="500" y="175" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">C · 整体中心</text>
+<text x="500" y="207" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">轨道绕 C 顺时针转</text>
+<polyline points="484,284 440,284 319.06,327.43" stroke="#f7c983" fill="none" stroke-width="2.2"/>
+<circle cx="319.06" cy="327.43" r="4" fill="#f7c983" stroke="#f7c983" stroke-width="1"/>
+<text x="500" y="288" fill="#f7c983" font-size="24" text-anchor="start" font-weight="400">B · 移动球</text>
+<text x="500" y="320" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">绕 A 转，半径 1.98</text>
+<polyline points="484,407 445,407 294.2,412.05" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="294.2" cy="412.05" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="500" y="412" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">A · 脚下的砖心</text>
+<text x="500" y="444" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">它跟轨道一起移动</text>
+</svg>

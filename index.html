@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;

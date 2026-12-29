@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { marked } from "marked";
+import "./figures.js";
 const read = (f) => fs.readFileSync(f, "utf8"),
   write = (f, text) => fs.writeFileSync(f, text + "\n");
 const base = "https://korlrizy.github.io/ADOFAI-Track-Lab/",
@@ -98,7 +99,18 @@ function icon(paths, i) {
   const [x, y] = point(paths[0][0]);
   return `<svg viewBox="0 0 240 130" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${paths.map((p, j) => `<polyline points="${p.map(point).join(" ")}" stroke="${j === 0 && i > 3 ? "#ffc576" : "#83dbed"}" stroke-width="${i > 3 ? 1.55 : 3}"/>`).join("")}<circle cx="${x}" cy="${y}" r="3.4" fill="#ffc576"/>${i === 3 ? `<circle cx="${x}" cy="${y}" r="23" stroke="#7591aa" stroke-dasharray="3 4"/><circle cx="${x}" cy="${y - 23}" r="4" fill="#fb8eaa"/>` : ""}</svg>`;
 }
+// Markdown keeps ordinary relative image links for GitHub. Inline the same
+// SVG for single-file downloads; all elements come from the local generator.
+function plates(html) {
+  return html.replace(
+    /<p><img src="figures\/([a-z0-9-]+\.svg)" alt="([^"]+)"\s*\/?><\/p>/g,
+    (_, file, label) =>
+      `<figure class="plate"><button type="button" class="expand" aria-label="放大：${label}" data-file="${file}">${read("docs/figures/" + file).trim()}<span>点图放大 ↗</span></button></figure>`,
+  );
+}
 function page(title, description, body, id = "") {
+  if (body.includes('class="plate"'))
+    body += `<script>${read("src/viewer.js")}</script>`;
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><title>${title} · ADOFAI 轨道研究室</title><meta name="description" content="${description}"><style>${css}</style></head><body data-demo="${id}">${body}<footer><span>TRACK LAB　/　01—06</span><a href="${id ? "../" : ""}guide.html">事件速查与进阶练习</a><a href="${repo}">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer>${id ? `<script>\n(()=>{\n'use strict';\n${geometry}\n${scripts}\n})();\n</script>` : ""}</body></html>`;
 }
 const guide = marked
@@ -111,7 +123,7 @@ write(
   page(
     "速查与练习",
     "坐标系、曲线、投影与检查清单",
-    `<main style="max-width:760px"><header><a href="index.html">← 轨道研究室</a><a href="guide.html" download>保存 HTML ↓</a></header><article>${guide}</article></main>`,
+    `<main style="max-width:760px"><header><a href="index.html">← 轨道研究室</a><a href="guide.html" download>保存 HTML ↓</a></header><article>${plates(guide)}</article></main>`,
   ),
 );
 const cards = chapters
@@ -147,7 +159,7 @@ chapters.forEach(([file, id, tag, title, sub, hint], i) => {
     page(
       title,
       sub,
-      `<main class="lesson"><header><a href="../index.html">← 轨道研究室</a><a href="${file}.html" download>保存本章 HTML ↓</a></header><div class="eyebrow">0${i + 1}　/　${tag}</div><h1>${heading}</h1><div class="columns"><section class="lab"><div id="board" role="img" aria-label="${title}交互图"></div><noscript>请使用支持 JavaScript 的浏览器打开。</noscript><div id="status"></div><div id="controls"></div><p class="hint">${hint}</p></section><article>${content}<nav>${prev}${next}</nav></article></div></main>`,
+      `<main class="lesson"><header><a href="../index.html">← 轨道研究室</a><a href="${file}.html" download>保存本章 HTML ↓</a></header><div class="eyebrow">0${i + 1}　/　${tag}</div><h1>${heading}</h1><div class="columns"><section class="lab"><div id="board" role="img" aria-label="${title}交互图"></div><noscript>请使用支持 JavaScript 的浏览器打开。</noscript><div id="status"></div><div id="controls"></div><p class="hint">${hint}</p></section><article>${plates(content)}<nav>${prev}${next}</nav></article></div></main>`,
       id,
     ),
   );

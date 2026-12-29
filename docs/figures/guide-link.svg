@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="397" viewBox="0 0 800 397" role="img" aria-label="装饰线以两点的中点定位，长度由点距决定，方向角从水平向右量起" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>装饰线以两点的中点定位，长度由点距决定，方向角从水平向右量起</title>
+<rect width="800" height="397" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">A  /  B</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">两个点，决定一条连接线</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="93,258 477,258" stroke="#aeb4b9" fill="none" stroke-width="2" stroke-dasharray="6 8"/>
+<polyline points="93,258 468,130" stroke="#62656a" fill="none" stroke-width="28"/>
+<polyline points="93,258 435.85,140.97" stroke="#97e2c0" fill="none" stroke-width="4"/>
+<polygon fill="#97e2c0" points="445.5,137.68 433.82,149.91 428.78,135.14"/>
+<circle cx="93" cy="258" r="11" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="468" cy="130" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<circle cx="280.5" cy="194" r="9" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<polyline points="225.49,212.77 227.47,219.04 229.15,225.4 230.53,231.84 231.61,238.33 232.38,244.86 232.85,251.42 233,258" stroke="#f7c983" fill="none" stroke-width="3"/>
+<text x="278" y="247" fill="#f7c983" font-size="22" text-anchor="middle" font-weight="400">方向角</text>
+<text x="93" y="304" fill="#edf0f1" font-size="24" text-anchor="middle" font-weight="400">A</text>
+<text x="470" y="105" fill="#f7c983" font-size="24" text-anchor="middle" font-weight="400">B</text>
+<polyline points="201,118 235,118 274.5,180" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="274.5" cy="180" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="111" y="123" fill="#97e2c0" font-size="23" text-anchor="start" font-weight="400">中点</text>
+<text x="520" y="165" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">位置取中点</text>
+<text x="520" y="216" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">长度取点距</text>
+<text x="520" y="267" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">朝向看 A → B</text>
+<text x="400" y="358" fill="#aeb4b9" font-size="22" text-anchor="middle" font-weight="400">角度从水平向右的虚线量起。</text>
+</svg>

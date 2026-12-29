@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -470,6 +523,65 @@ nav {
 </tr>
 </tbody></table></div>
 <p>入射方向向右，按默认方向转球。每组的轨道转向由 <code>−90, −90, 0, 0</code> 变成 <code>0, 0, 60, 60</code>。前者两组回到原点，后者三组回到原点。30 拍时，两条线都走过了 24 步，分别绕了三圈和两圈。演示中的两幅图独立缩放，不比较屏幕上的移动距离。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：两条路线的前四步：从白点出发沿箭头走到黄点，左边走半圈，右边走三分之一圈" data-file="01a-bend.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="452" viewBox="0 0 800 452" role="img" aria-label="白点起步，同样五拍走到黄点；长方形走半圈，三角形走三分之一圈" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>白点起步，同样五拍走到黄点；长方形走半圈，三角形走三分之一圈</title>
+<rect width="800" height="452" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">01 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">同样四步，两条路线</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="400,102 400,354" stroke="#515459" fill="none" stroke-width="2"/>
+<text x="203" y="121" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">276 BPM</text>
+<polyline points="335,204 335,292 247,292 159,292 71,292 71,204 159,204 247,204 335,204" stroke="#62656a" fill="none" stroke-width="20"/>
+<circle cx="335" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="335" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="247" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="159" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="71" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="71" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="159" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="247" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="335" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="335,204 335,292 247,292 159,292 71,292" stroke="#97e2c0" fill="none" stroke-width="7"/>
+<polyline points="335,228.64 335,260.76" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="335,268.24 329.28,257.24 340.72,257.24"/>
+<polyline points="310.36,292 278.24,292" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="270.76,292 281.76,286.28 281.76,297.72"/>
+<polyline points="222.36,292 190.24,292" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="182.76,292 193.76,286.28 193.76,297.72"/>
+<polyline points="134.36,292 102.24,292" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="94.76,292 105.76,286.28 105.76,297.72"/>
+<circle cx="335" cy="204" r="10" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="71" cy="292" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="203" y="402" fill="#cdd1d5" font-size="23" text-anchor="middle" font-weight="400">2 组闭环 · 8 步</text>
+<text x="596" y="121" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">184 BPM</text>
+<polyline points="567.71,346 624.29,346 680.87,346 709.16,297 680.87,248 652.58,199 624.29,150 567.71,150 539.42,199 511.13,248 482.84,297 511.13,346 567.71,346" stroke="#62656a" fill="none" stroke-width="20"/>
+<circle cx="567.71" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="624.29" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="680.87" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="709.16" cy="297" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="680.87" cy="248" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="652.58" cy="199" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="624.29" cy="150" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="567.71" cy="150" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="539.42" cy="199" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="511.13" cy="248" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="482.84" cy="297" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="511.13" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="567.71" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="567.71,346 624.29,346 680.87,346 709.16,297 680.87,248" stroke="#97e2c0" fill="none" stroke-width="7"/>
+<polyline points="583.55,346 601.53,346" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="609.01,346 598.01,351.72 598.01,340.28"/>
+<polyline points="640.13,346 658.11,346" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="665.59,346 654.59,351.72 654.59,340.28"/>
+<polyline points="688.79,332.28 697.78,316.71" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="701.52,310.23 700.98,322.62 691.07,316.9"/>
+<polyline points="701.24,283.28 692.25,267.71" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="688.51,261.23 698.96,267.9 689.06,273.62"/>
+<circle cx="567.71" cy="346" r="10" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="680.87" cy="248" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="596" y="402" fill="#cdd1d5" font-size="23" text-anchor="middle" font-weight="400">3 组闭环 · 12 步</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>把手指放在白点上，沿箭头数四步。两个黄点都对应第 5 拍结束。左边头两步连续拐弯，右边头两步却在同一条直线上。改变的是这四次落点在空间里的排列。</p>
 <h2>如果只知道想做三角形呢？</h2>
 <p>假设所有有效转角乘同一个倍率 k。四步一共转过 <code>900° × k</code>，轨道每组净转向为 <code>4 × 180° − 900° × k</code>。让它等于 120°，得到 <code>k = 2/3</code>，也就是 184 BPM。此时长拍恰好走直线，两个短拍各拐 60°。</p>
 <blockquote>
@@ -478,7 +590,43 @@ nav {
 <p>第 3535 砖开始的真实轨道恰好有相同的前 30 个间隔，共 38 拍。其方向序列从 <code>0°</code> 入射，反复走 <code>270, 180, 180, 180, 90, 0, 0, 0</code>。这是长方形原型的有力对照，不能证明作者先画了哪一个版本。4:18 内圈实际按键还有细分，不能将外圈四次换轴当成全部按键。</p>
 <h2>试一试</h2>
 <p>把速度改成 230。每组转向变成 −30°，理论上要 12 组才回到原方向。这里只画 6 组，所以你会看到一条尚未闭合的线。把一段截断的线强行连回起点，最后一步往往不再等长。</p>
-<nav><a href="../index.html">← 目录</a><a href="02-stars.html">下一章：楼梯折成星形 →</a></nav></article></div></main><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
+<nav><a href="../index.html">← 目录</a><a href="02-stars.html">下一章：楼梯折成星形 →</a></nav></article></div></main><script>// No network request is needed, even when the chapter is opened via file://.
+(() => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "viewer";
+  dialog.setAttribute("aria-label", "放大图解");
+  dialog.innerHTML = `<div class="row"><button data-zoom="1">适应</button><button data-zoom="1.5">1.5×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><button class="dismiss">关闭</button></div><div class="sheet" tabindex="0"></div>`;
+  document.body.append(dialog);
+  const sheet = dialog.querySelector(".sheet");
+  const scales = dialog.querySelectorAll("[data-zoom]");
+  function scale(factor) {
+    const x =
+      (sheet.scrollLeft + sheet.clientWidth / 2) / (sheet.scrollWidth || 1);
+    const y =
+      (sheet.scrollTop + sheet.clientHeight / 2) / (sheet.scrollHeight || 1);
+    sheet.firstElementChild.style.width = factor * 100 + "%";
+    sheet.scrollLeft = x * sheet.scrollWidth - sheet.clientWidth / 2;
+    sheet.scrollTop = y * sheet.scrollHeight - sheet.clientHeight / 2;
+    scales.forEach((b) =>
+      b.setAttribute("aria-pressed", Number(b.dataset.zoom) === factor),
+    );
+  }
+  scales.forEach((b) => (b.onclick = () => scale(Number(b.dataset.zoom))));
+  dialog.querySelector(".dismiss").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  document.querySelectorAll(".expand").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sheet.replaceChildren(b.querySelector("svg").cloneNode(true));
+        dialog.showModal();
+        scale(1);
+        sheet.scrollLeft = sheet.scrollTop = 0;
+      }),
+  );
+})();
+</script><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
 (()=>{
 'use strict';
 // Mathematical coordinates: +x right, +y up, angles in degrees.

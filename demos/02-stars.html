@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -419,6 +472,56 @@ nav {
 <pre><code class="language-text">Δ = (180 − 1.5B) + (180 − 0.5B) = 360 − 2B
 </code></pre>
 <p>让两步合起来向右转 72°，就有 <code>360 − 2B = −72</code>，即 B = 216。此时长步右拐 144°，短步左拐 72°，反复五组，得到十条边的五角星外轮廓。这里的「长、短」指时间，<strong>每一步的长度始终是 1</strong>。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：楼梯和五角星中各标出一组长短步：黄色走长间隔，薄荷绿走短间隔，两个白点夹着一组" data-file="02a-pair.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="443" viewBox="0 0 800 443" role="img" aria-label="同样的长短两步在楼梯中平移，在星形中每组转过七十二度" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>同样的长短两步在楼梯中平移，在星形中每组转过七十二度</title>
+<rect width="800" height="443" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">02 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">把两步当作一个单元</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="400,103 400,340" stroke="#515459" fill="none" stroke-width="2"/>
+<polyline points="102,115 102,165 152,165 152,215 202,215 202,265 252,265 252,315 302,315" stroke="#62656a" fill="none" stroke-width="17"/>
+<circle cx="102" cy="115" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="102" cy="165" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="152" cy="165" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="152" cy="215" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="202" cy="215" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="202" cy="265" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="252" cy="265" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="252" cy="315" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="302" cy="315" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="152,165 152,215" stroke="#f7c983" fill="none" stroke-width="8"/>
+<polyline points="152,215 202,215" stroke="#97e2c0" fill="none" stroke-width="8"/>
+<circle cx="152" cy="165" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="202" cy="215" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<polyline points="152,179 152,194.02" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="152,201.5 146.28,190.5 157.72,190.5"/>
+<polyline points="166,215 181.02,215" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="188.5,215 177.5,220.72 177.5,209.28"/>
+<text x="202" y="368" fill="#edf0f1" font-size="23" text-anchor="middle" font-weight="400">180 BPM · 每组平移</text>
+<polyline points="596,115 620.82,191.39 701.15,191.39 636.16,238.61 660.98,315 596,267.79 531.02,315 555.84,238.61 490.85,191.39 571.18,191.39 596,115" stroke="#62656a" fill="none" stroke-width="17"/>
+<circle cx="596" cy="115" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="620.82" cy="191.39" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="701.15" cy="191.39" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="636.16" cy="238.61" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="660.98" cy="315" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="596" cy="267.79" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="531.02" cy="315" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="555.84" cy="238.61" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="490.85" cy="191.39" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="571.18" cy="191.39" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="596" cy="115" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="596,115 620.82,191.39" stroke="#f7c983" fill="none" stroke-width="8"/>
+<polyline points="620.82,191.39 701.15,191.39" stroke="#97e2c0" fill="none" stroke-width="8"/>
+<circle cx="596" cy="115" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="701.15" cy="191.39" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<polyline points="602.95,136.39 611.81,163.65" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="614.12,170.77 605.28,162.07 616.16,158.54"/>
+<polyline points="643.31,191.39 671.98,191.39" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="679.46,191.39 668.46,197.11 668.46,185.67"/>
+<text x="596" y="368" fill="#edf0f1" font-size="23" text-anchor="middle" font-weight="400">216 BPM · 每组右转 72°</text>
+<text x="400" y="415" fill="#cdd1d5" font-size="21" text-anchor="middle" font-weight="400">黄色：长间隔 500 ms　　绿色：短间隔 166.67 ms</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>试着只连接每组两端的白点，不看中间的拐角。左边的连线首尾相接是一条斜直线；右边的连线首尾相接是一个正五边形。再把中间的拐角放回来，五角星就出现了。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -470,7 +573,43 @@ nav {
 <p>如果 Δ 为零，D 不为零，就像楼梯那样不断平移。若各组形状不一致，光看总转角不能判断是否闭合；还要把每一步的位移相加。闭合也不保证没有自交或重叠。</p>
 <h2>为什么不是五条线的五芒星？</h2>
 <p>这里方向一左一右，形成外凸和内凹的交替。想要五条直线交叉的五芒星，需要每步同向转 144°。下一章提供了两者的对照。自由拖动时最多预览 20 组，未在这段内闭合不代表永远不会闭合。</p>
-<nav><a href="01-timing.html">← 上一章</a><a href="03-curves.html">下一章：等间隔几何生成器 →</a></nav></article></div></main><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
+<nav><a href="01-timing.html">← 上一章</a><a href="03-curves.html">下一章：等间隔几何生成器 →</a></nav></article></div></main><script>// No network request is needed, even when the chapter is opened via file://.
+(() => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "viewer";
+  dialog.setAttribute("aria-label", "放大图解");
+  dialog.innerHTML = `<div class="row"><button data-zoom="1">适应</button><button data-zoom="1.5">1.5×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><button class="dismiss">关闭</button></div><div class="sheet" tabindex="0"></div>`;
+  document.body.append(dialog);
+  const sheet = dialog.querySelector(".sheet");
+  const scales = dialog.querySelectorAll("[data-zoom]");
+  function scale(factor) {
+    const x =
+      (sheet.scrollLeft + sheet.clientWidth / 2) / (sheet.scrollWidth || 1);
+    const y =
+      (sheet.scrollTop + sheet.clientHeight / 2) / (sheet.scrollHeight || 1);
+    sheet.firstElementChild.style.width = factor * 100 + "%";
+    sheet.scrollLeft = x * sheet.scrollWidth - sheet.clientWidth / 2;
+    sheet.scrollTop = y * sheet.scrollHeight - sheet.clientHeight / 2;
+    scales.forEach((b) =>
+      b.setAttribute("aria-pressed", Number(b.dataset.zoom) === factor),
+    );
+  }
+  scales.forEach((b) => (b.onclick = () => scale(Number(b.dataset.zoom))));
+  dialog.querySelector(".dismiss").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  document.querySelectorAll(".expand").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sheet.replaceChildren(b.querySelector("svg").cloneNode(true));
+        dialog.showModal();
+        scale(1);
+        sheet.scrollLeft = sheet.scrollTop = 0;
+      }),
+  );
+})();
+</script><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
 (()=>{
 'use strict';
 // Mathematical coordinates: +x right, +y up, angles in degrees.

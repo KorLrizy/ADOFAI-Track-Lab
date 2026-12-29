@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="444" viewBox="0 0 800 444" role="img" aria-label="顺时针转球一百二十度后，出射方向相对入射方向左转六十度" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>顺时针转球一百二十度后，出射方向相对入射方向左转六十度</title>
+<rect width="800" height="444" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">03 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">向左拐 60°，球要扫过多少度？</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="81,285 228,285 301.5,157.69" stroke="#62656a" fill="none" stroke-width="26"/>
+<polyline points="81,285 228,285 301.5,157.69" stroke="#cdd1d5" fill="none" stroke-width="4.68"/>
+<polyline points="228,285 427,285" stroke="#aeb4b9" fill="none" stroke-width="2.4" stroke-dasharray="7 8"/>
+<polyline points="83.23,259.47 84.73,252.08 86.61,244.77 88.86,237.57 91.48,230.49 94.46,223.56 97.78,216.79 101.46,210.2 105.46,203.8 109.79,197.62 114.43,191.67 119.37,185.97 124.59,180.52 130.09,175.35 135.84,170.48 141.84,165.9 148.06,161.63 154.5,157.69 161.13,154.09 167.93,150.83 174.9,147.93 182,145.38 189.23,143.21 196.55,141.4 203.96,139.98 211.43,138.94 218.95,138.28 226.49,138.01 234.04,138.12 241.56,138.63 249.06,139.52 256.49,140.79 263.86,142.44 271.12,144.47 272.2,144.83" stroke="#f7c983" fill="none" stroke-width="3.3" stroke-dasharray="6 6"/>
+<polygon fill="#f7c983" points="278.28,146.87 262.69,149.32 267.32,135.51"/>
+<polyline points="319,285 318.88,280.24 318.5,275.49 317.88,270.76 317.01,266.08 315.9,261.45 314.55,256.88 312.96,252.39 311.13,247.99 309.08,243.69 306.81,239.5 304.32,235.44 301.62,231.51 298.72,227.73 295.63,224.11 292.35,220.65 288.89,217.37 285.27,214.28 281.49,211.38 277.56,208.68 276.95,208.31" stroke="#97e2c0" fill="none" stroke-width="3.3"/>
+<polygon fill="#97e2c0" points="273.5,206.19 286.99,207.14 280.47,217.78"/>
+<circle cx="228" cy="285" r="17" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="228" cy="285" r="11" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="81" cy="285" r="12" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<circle cx="301.5" cy="157.69" r="11" fill="none" stroke="#f7c983" stroke-width="3"/>
+<polyline points="122.16,285 180.83,285" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="188.31,285 177.31,290.72 177.31,279.28"/>
+<polyline points="248.58,249.35 277.91,198.54" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="281.65,192.07 281.11,204.45 271.2,198.73"/>
+<text x="157" y="214" fill="#f7c983" font-size="25" text-anchor="middle" font-weight="400">120°</text>
+<text x="353" y="244" fill="#97e2c0" font-size="24" text-anchor="middle" font-weight="400">60°</text>
+<text x="465" y="148" fill="#f7c983" font-size="25" text-anchor="start" font-weight="400">球：顺时针扫 120°</text>
+<text x="465" y="204" fill="#97e2c0" font-size="25" text-anchor="start" font-weight="400">轨道：左转 60°</text>
+<text x="465" y="274" fill="#edf0f1" font-size="23" text-anchor="start" font-weight="400">120° + 60° = 180°</text>
+<text x="465" y="327" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">设为 120 BPM</text>
+<text x="465" y="362" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">仍然每 1/3 秒落一次</text>
+<text x="230" y="366" fill="#aeb4b9" font-size="21" text-anchor="middle" font-weight="400">虚线是原行进方向</text>
+</svg>

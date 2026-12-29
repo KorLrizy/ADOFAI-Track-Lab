@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -449,6 +502,31 @@ nav {
 <li><code>duration = 0</code> 可以立即换轴或初始化。若两个事件同刻触发，要核对实际执行顺序与插值起始值。</li>
 </ul>
 <h2>练习 A：连接两个运动中的点</h2>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：装饰线放大：绿点是中点，水平虚线是零度方向，箭头从 A 指向 B" data-file="guide-link.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="397" viewBox="0 0 800 397" role="img" aria-label="装饰线以两点的中点定位，长度由点距决定，方向角从水平向右量起" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>装饰线以两点的中点定位，长度由点距决定，方向角从水平向右量起</title>
+<rect width="800" height="397" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">A  /  B</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">两个点，决定一条连接线</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="93,258 477,258" stroke="#aeb4b9" fill="none" stroke-width="2" stroke-dasharray="6 8"/>
+<polyline points="93,258 468,130" stroke="#62656a" fill="none" stroke-width="28"/>
+<polyline points="93,258 435.85,140.97" stroke="#97e2c0" fill="none" stroke-width="4"/>
+<polygon fill="#97e2c0" points="445.5,137.68 433.82,149.91 428.78,135.14"/>
+<circle cx="93" cy="258" r="11" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="468" cy="130" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<circle cx="280.5" cy="194" r="9" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<polyline points="225.49,212.77 227.47,219.04 229.15,225.4 230.53,231.84 231.61,238.33 232.38,244.86 232.85,251.42 233,258" stroke="#f7c983" fill="none" stroke-width="3"/>
+<text x="278" y="247" fill="#f7c983" font-size="22" text-anchor="middle" font-weight="400">方向角</text>
+<text x="93" y="304" fill="#edf0f1" font-size="24" text-anchor="middle" font-weight="400">A</text>
+<text x="470" y="105" fill="#f7c983" font-size="24" text-anchor="middle" font-weight="400">B</text>
+<polyline points="201,118 235,118 274.5,180" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="274.5" cy="180" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="111" y="123" fill="#97e2c0" font-size="23" text-anchor="start" font-weight="400">中点</text>
+<text x="520" y="165" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">位置取中点</text>
+<text x="520" y="216" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">长度取点距</text>
+<text x="520" y="267" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">朝向看 A → B</text>
+<text x="400" y="358" fill="#aeb4b9" font-size="22" text-anchor="middle" font-weight="400">角度从水平向右的虚线量起。</text>
+</svg><span>点图放大 ↗</span></button></figure>
 <p>给定同一坐标系的 A 和 B，先求 <code>v = B − A</code>。把装饰线放在 <code>(A + B)/2</code>，角度取 <code>atan2(v.y,v.x)</code>，长轴缩放按 <code>|v| / 原始长度</code> 计算。若素材默认朝上而不是向右，再扣掉 90°。两点重合时先隐藏线，避免方向突变。</p>
 <h2>练习 B：嵌套旋转与屏幕锁定</h2>
 <p>要模拟父子层级，先求局部运动，再把结果带到外层：<code>世界点 = C + R(φ)(A + R(β)u)</code>。旋转和平移通常不能交换顺序。若摄像机中心是 K、画面尺度为 s、相机角为 γ，可先用理想模型 <code>屏幕点 = s R(−γ)(世界点 − K)</code> 估算。想把屏幕点 S 固定住，反求 <code>世界点 = K + R(γ)S/s</code>。这里的 s 是屏幕单位与世界单位之比，不是直接照填编辑器的 zoom。</p>
@@ -468,4 +546,40 @@ nav {
 <li><strong>读谱</strong>：检查真实尺寸、不同屏幕比例、图标和遮挡。最后用编辑器回放，保留未改动的原工程。</li>
 </ol>
 <p><a href="index.html">返回章节目录</a> · <a href="https://korlrizy.github.io/ADOFAI-Track-Lab/">打开在线实验</a></p>
-</article></main><footer><span>TRACK LAB　/　01—06</span><a href="guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer></body></html>
+</article></main><script>// No network request is needed, even when the chapter is opened via file://.
+(() => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "viewer";
+  dialog.setAttribute("aria-label", "放大图解");
+  dialog.innerHTML = `<div class="row"><button data-zoom="1">适应</button><button data-zoom="1.5">1.5×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><button class="dismiss">关闭</button></div><div class="sheet" tabindex="0"></div>`;
+  document.body.append(dialog);
+  const sheet = dialog.querySelector(".sheet");
+  const scales = dialog.querySelectorAll("[data-zoom]");
+  function scale(factor) {
+    const x =
+      (sheet.scrollLeft + sheet.clientWidth / 2) / (sheet.scrollWidth || 1);
+    const y =
+      (sheet.scrollTop + sheet.clientHeight / 2) / (sheet.scrollHeight || 1);
+    sheet.firstElementChild.style.width = factor * 100 + "%";
+    sheet.scrollLeft = x * sheet.scrollWidth - sheet.clientWidth / 2;
+    sheet.scrollTop = y * sheet.scrollHeight - sheet.clientHeight / 2;
+    scales.forEach((b) =>
+      b.setAttribute("aria-pressed", Number(b.dataset.zoom) === factor),
+    );
+  }
+  scales.forEach((b) => (b.onclick = () => scale(Number(b.dataset.zoom))));
+  dialog.querySelector(".dismiss").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  document.querySelectorAll(".expand").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sheet.replaceChildren(b.querySelector("svg").cloneNode(true));
+        dialog.showModal();
+        scale(1);
+        sheet.scrollLeft = sheet.scrollTop = 0;
+      }),
+  );
+})();
+</script><footer><span>TRACK LAB　/　01—06</span><a href="guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer></body></html>

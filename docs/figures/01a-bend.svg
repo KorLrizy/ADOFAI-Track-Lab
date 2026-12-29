@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="452" viewBox="0 0 800 452" role="img" aria-label="白点起步，同样五拍走到黄点；长方形走半圈，三角形走三分之一圈" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>白点起步，同样五拍走到黄点；长方形走半圈，三角形走三分之一圈</title>
+<rect width="800" height="452" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">01 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">同样四步，两条路线</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="400,102 400,354" stroke="#515459" fill="none" stroke-width="2"/>
+<text x="203" y="121" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">276 BPM</text>
+<polyline points="335,204 335,292 247,292 159,292 71,292 71,204 159,204 247,204 335,204" stroke="#62656a" fill="none" stroke-width="20"/>
+<circle cx="335" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="335" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="247" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="159" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="71" cy="292" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="71" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="159" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="247" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="335" cy="204" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="335,204 335,292 247,292 159,292 71,292" stroke="#97e2c0" fill="none" stroke-width="7"/>
+<polyline points="335,228.64 335,260.76" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="335,268.24 329.28,257.24 340.72,257.24"/>
+<polyline points="310.36,292 278.24,292" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="270.76,292 281.76,286.28 281.76,297.72"/>
+<polyline points="222.36,292 190.24,292" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="182.76,292 193.76,286.28 193.76,297.72"/>
+<polyline points="134.36,292 102.24,292" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="94.76,292 105.76,286.28 105.76,297.72"/>
+<circle cx="335" cy="204" r="10" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="71" cy="292" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="203" y="402" fill="#cdd1d5" font-size="23" text-anchor="middle" font-weight="400">2 组闭环 · 8 步</text>
+<text x="596" y="121" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">184 BPM</text>
+<polyline points="567.71,346 624.29,346 680.87,346 709.16,297 680.87,248 652.58,199 624.29,150 567.71,150 539.42,199 511.13,248 482.84,297 511.13,346 567.71,346" stroke="#62656a" fill="none" stroke-width="20"/>
+<circle cx="567.71" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="624.29" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="680.87" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="709.16" cy="297" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="680.87" cy="248" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="652.58" cy="199" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="624.29" cy="150" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="567.71" cy="150" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="539.42" cy="199" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="511.13" cy="248" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="482.84" cy="297" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="511.13" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="567.71" cy="346" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="567.71,346 624.29,346 680.87,346 709.16,297 680.87,248" stroke="#97e2c0" fill="none" stroke-width="7"/>
+<polyline points="583.55,346 601.53,346" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="609.01,346 598.01,351.72 598.01,340.28"/>
+<polyline points="640.13,346 658.11,346" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="665.59,346 654.59,351.72 654.59,340.28"/>
+<polyline points="688.79,332.28 697.78,316.71" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="701.52,310.23 700.98,322.62 691.07,316.9"/>
+<polyline points="701.24,283.28 692.25,267.71" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="688.51,261.23 698.96,267.9 689.06,273.62"/>
+<circle cx="567.71" cy="346" r="10" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="680.87" cy="248" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="596" y="402" fill="#cdd1d5" font-size="23" text-anchor="middle" font-weight="400">3 组闭环 · 12 步</text>
+</svg>

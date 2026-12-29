@@ -94,6 +94,7 @@ const pages = fs
   .filter((f) => f.endsWith(".html"))
   .map((f) => "demos/" + f);
 assert.equal(pages.length, 6);
+const illustrations = new Set();
 for (const file of ["index.html", "guide.html", ...pages]) {
   const errors = [],
     vc = new VirtualConsole();
@@ -105,6 +106,39 @@ for (const file of ["index.html", "guide.html", ...pages]) {
   });
   const w = dom.window,
     d = w.document;
+  if (file !== "index.html") {
+    // jsdom has no modal implementation; test the actual cloned image and scale controls.
+    const dialog = d.querySelector(".viewer");
+    dialog.showModal = () => dialog.setAttribute("open", "");
+    dialog.close = () => dialog.removeAttribute("open");
+    const md = read(
+      file === "guide.html"
+        ? "docs/field-guide.md"
+        : file.replace("demos/", "docs/").replace(".html", ".md"),
+    );
+    const names = [
+      ...md.matchAll(/!\[[^\]]+\]\(figures\/([\w-]+\.svg)\)/g),
+    ].map((m) => m[1]);
+    assert(names.length > 0);
+    assert.deepEqual(
+      [...d.querySelectorAll(".expand")].map((b) => b.dataset.file),
+      names,
+    );
+    for (const b of d.querySelectorAll(".expand")) {
+      const svg = read("docs/figures/" + b.dataset.file).trim();
+      illustrations.add(b.dataset.file);
+      assert(read(file).includes(svg));
+      assert(!/NaN|undefined|Infinity|<script|href=/.test(svg));
+      const xml = new w.DOMParser().parseFromString(svg, "image/svg+xml");
+      assert(!xml.querySelector("parsererror"));
+      b.click();
+      assert(dialog.open);
+      dialog.querySelector('[data-zoom="3"]').click();
+      assert.equal(dialog.querySelector("svg").style.width, "300%");
+      dialog.querySelector(".dismiss").click();
+      assert(!dialog.open);
+    }
+  }
   assert(!d.querySelector("script[src],link[rel=stylesheet],iframe,img[src]"));
   for (const a of d.querySelectorAll("a[href]")) {
     const url = a.getAttribute("href");
@@ -127,7 +161,7 @@ for (const file of ["index.html", "guide.html", ...pages]) {
       );
     };
     check();
-    for (const b of d.querySelectorAll("button")) {
+    for (const b of d.querySelectorAll("#controls button")) {
       b.click();
       if (b.id === "play") {
         await new Promise((r) => setTimeout(r, 40));
@@ -164,3 +198,11 @@ for (const file of ["index.html", "guide.html", ...pages]) {
   w.close();
   console.log("OK", file);
 }
+assert.deepEqual(
+  [...illustrations].sort(),
+  fs
+    .readdirSync("docs/figures")
+    .filter((f) => f.endsWith(".svg"))
+    .sort(),
+);
+console.log("Verified embedded SVGs and zoom:", illustrations.size);

@@ -1,6 +1,6 @@
 {
   "name": "adofai-track-lab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "可离线的 ADOFAI 轨道设计知识库",

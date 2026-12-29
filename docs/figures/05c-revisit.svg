@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="502" viewBox="0 0 800 502" role="img" aria-label="背景固定后，八步依次经过编号一至七，再次经过相同的局部起点" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>背景固定后，八步依次经过编号一至七，再次经过相同的局部起点</title>
+<rect width="800" height="502" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 C</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">前八步：走过同一个点两次</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="559.46,269 676.46,386 511,386 345.54,386 228.54,269 111.54,152 277,152 442.46,152 559.46,269" stroke="#62656a" fill="none" stroke-width="32"/>
+<circle cx="559.46" cy="269" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="676.46" cy="386" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="511" cy="386" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="345.54" cy="386" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="228.54" cy="269" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="111.54" cy="152" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="277" cy="152" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="442.46" cy="152" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="559.46" cy="269" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="559.46,269 676.46,386 511,386 345.54,386 228.54,269" stroke="#97e2c0" fill="none" stroke-width="6"/>
+<polyline points="228.54,269 111.54,152 277,152 442.46,152 559.46,269" stroke="#f7c983" fill="none" stroke-width="6"/>
+<polyline points="592.22,301.76 639.58,349.12" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="644.87,354.41 633.05,350.68 641.14,342.59"/>
+<polyline points="630.13,386 563.16,386" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="555.68,386 566.68,380.28 566.68,391.72"/>
+<circle cx="676.46" cy="386" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="710.46" y="394" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">1</text>
+<polyline points="464.67,386 397.69,386" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="390.21,386 401.21,380.28 401.21,391.72"/>
+<circle cx="511" cy="386" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="511" y="435" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">2</text>
+<polyline points="312.78,353.24 265.42,305.88" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="260.13,300.59 271.95,304.32 263.86,312.41"/>
+<circle cx="345.54" cy="386" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="345.54" y="435" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">3</text>
+<polyline points="195.78,236.24 148.42,188.88" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="143.13,183.59 154.95,187.32 146.86,195.41"/>
+<circle cx="228.54" cy="269" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="228.54" y="318" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">4</text>
+<polyline points="157.87,152 224.84,152" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="232.32,152 221.32,157.72 221.32,146.28"/>
+<circle cx="111.54" cy="152" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="77.54" y="160" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">5</text>
+<polyline points="323.33,152 390.31,152" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="397.79,152 386.79,157.72 386.79,146.28"/>
+<circle cx="277" cy="152" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="277" y="121" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">6</text>
+<polyline points="475.22,184.76 522.58,232.12" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="527.87,237.41 516.05,233.68 524.14,225.59"/>
+<circle cx="442.46" cy="152" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="442.46" y="121" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">7</text>
+<circle cx="559.46" cy="269" r="20" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="559.46" cy="269" r="14" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<text x="604" y="248" fill="#97e2c0" font-size="26" text-anchor="start" font-weight="400">0 / 8</text>
+<text x="400" y="474" fill="#edf0f1" font-size="23" text-anchor="middle" font-weight="400">跟着箭头读：先走绿色四步，再走黄色四步。</text>
+</svg>

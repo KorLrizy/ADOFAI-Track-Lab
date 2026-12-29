@@ -307,6 +307,59 @@ input {
 .table {
   overflow-x: auto;
 }
+.plate {
+  margin: 22px 0 16px;
+}
+.expand,
+.expand:hover {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: right;
+  cursor: zoom-in;
+}
+.expand span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-top: 4px;
+}
+.expand svg,
+.sheet svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.viewer {
+  width: min(96vw, 1080px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+.viewer::backdrop {
+  background: #030811dc;
+}
+.viewer .row {
+  margin-bottom: 8px;
+  gap: 4px;
+}
+.viewer button {
+  padding: 3px;
+  font-size: 14px;
+}
+.sheet {
+  overflow: auto;
+  max-height: calc(90vh - 64px);
+  max-height: calc(90dvh - 64px);
+  overscroll-behavior: contain;
+}
 table {
   border-collapse: collapse;
   width: 100%;
@@ -415,6 +468,72 @@ nav {
 </style></head><body data-demo="wheel"><main class="lesson"><header><a href="../index.html">← 轨道研究室</a><a href="05-loop.html" download>保存本章 HTML ↓</a></header><div class="eyebrow">05　/　案例 03:27</div><h1>3:27｜十瓣图形，为什么走八组就能循环？</h1><div class="columns"><section class="lab"><div id="board" role="img" aria-label="十瓣雪花的八组循环交互图"></div><noscript>请使用支持 JavaScript 的浏览器打开。</noscript><div id="status"></div><div id="controls"></div><p class="hint">亮线是本组路径，粉圈标出初始轴心。切换视角不会改变进度。</p></section><article><p>点「80 拍终点」，再切换「屏幕视角」与「固定背景」。屏幕上双球占据的位置回到了起点；在花瓣自身的坐标系里，它们还差两瓣。粉圈是初始轴心，亮线是当前一组走过的路径。</p>
 <h2>几何层与运动层</h2>
 <p>在<a href="https://www.youtube.com/watch?v=ImHu3mvX4Hg&t=207s">演示 3:27 附近</a>，前景是玩家轨道，背景则有独立的图形和假球。这里按所分析谱面的 <code>floor</code> 定位，不用视频时间反推砖号。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：十瓣雪花全景：左上亮线是第一组路线，薄荷绿圈表示轴心，黄点表示移动球" data-file="05a-wheel.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="681" viewBox="0 0 800 681" role="img" aria-label="十瓣雪花全景：第一组二十步与起始双球位置" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>十瓣雪花全景：第一组二十步与起始双球位置</title>
+<rect width="800" height="681" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 A</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">先在整朵雪花里，找到第一组路径</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="169.81,312.26 195.97,338.42 158.97,338.42 121.97,338.42 95.81,312.26 69.64,286.1 106.64,286.1 143.64,286.1 169.81,312.26 195.97,338.42 158.97,338.42 132.81,312.26 169.81,312.26 206.81,312.26 243.81,312.26 260.6,345.23 225.41,333.79 219.63,297.25 213.84,260.71 208.05,224.16 237.98,245.91" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="237.98,245.91 243.77,282.45 213.84,260.71 183.9,238.96 178.12,202.41 172.33,165.87 202.26,187.62 232.2,209.36 237.98,245.91 243.77,282.45 213.84,260.71 208.05,224.16 237.98,245.91 267.92,267.66 297.85,289.41 292.06,325.95 270.32,296.02 287.11,263.05 303.91,230.08 320.71,197.11 332.14,232.3" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="332.14,232.3 315.34,265.27 303.91,230.08 292.48,194.89 309.27,161.93 326.07,128.96 337.51,164.15 348.94,199.34 332.14,232.3 315.34,265.27 303.91,230.08 320.71,197.11 332.14,232.3 343.58,267.49 355.01,302.68 328.85,328.84 328.85,291.84 361.81,275.05 394.78,258.25 427.75,241.45 416.31,276.64" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="416.31,276.64 383.35,293.44 394.78,258.25 406.21,223.06 439.18,206.26 472.15,189.46 460.72,224.65 449.28,259.84 416.31,276.64 383.35,293.44 394.78,258.25 427.75,241.45 416.31,276.64 404.88,311.83 393.45,347.02 356.9,352.81 378.65,322.87 415.2,328.66 451.74,334.45 488.28,340.24 458.35,361.99" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="458.35,361.99 421.81,356.2 451.74,334.45 481.67,312.7 518.22,318.49 554.76,324.28 524.83,346.03 494.89,367.77 458.35,361.99 421.81,356.2 451.74,334.45 488.28,340.24 458.35,361.99 428.42,383.73 398.48,405.48 365.52,388.68 400.7,377.25 426.87,403.41 453.03,429.58 479.19,455.74 442.19,455.74" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="442.19,455.74 416.03,429.58 453.03,429.58 490.03,429.58 516.19,455.74 542.36,481.9 505.36,481.9 468.36,481.9 442.19,455.74 416.03,429.58 453.03,429.58 479.19,455.74 442.19,455.74 405.19,455.74 368.19,455.74 351.4,422.77 386.59,434.21 392.37,470.75 398.16,507.29 403.95,543.84 374.02,522.09" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="374.02,522.09 368.23,485.55 398.16,507.29 428.1,529.04 433.88,565.59 439.67,602.13 409.74,580.38 379.8,558.64 374.02,522.09 368.23,485.55 398.16,507.29 403.95,543.84 374.02,522.09 344.08,500.34 314.15,478.59 319.94,442.05 341.68,471.98 324.89,504.95 308.09,537.92 291.29,570.89 279.86,535.7" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="279.86,535.7 296.66,502.73 308.09,537.92 319.52,573.11 302.73,606.07 285.93,639.04 274.49,603.85 263.06,568.66 279.86,535.7 296.66,502.73 308.09,537.92 291.29,570.89 279.86,535.7 268.42,500.51 256.99,465.32 283.15,439.16 283.15,476.16 250.19,492.95 217.22,509.75 184.25,526.55 195.69,491.36" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="195.69,491.36 228.65,474.56 217.22,509.75 205.79,544.94 172.82,561.74 139.85,578.54 151.28,543.35 162.72,508.16 195.69,491.36 228.65,474.56 217.22,509.75 184.25,526.55 195.69,491.36 207.12,456.17 218.55,420.98 255.1,415.19 233.35,445.13 196.8,439.34 160.26,433.55 123.72,427.76 153.65,406.01" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<polyline points="153.65,406.01 190.19,411.8 160.26,433.55 130.33,455.3 93.78,449.51 57.24,443.72 87.17,421.97 117.11,400.23 153.65,406.01 190.19,411.8 160.26,433.55 123.72,427.76 153.65,406.01 183.58,384.27 213.52,362.52 246.48,379.32 211.3,390.75 185.13,364.59 158.97,338.42 132.81,312.26 169.81,312.26" stroke="#515459" fill="none" stroke-width="17.759999999999998"/>
+<circle cx="69.64" cy="286.1" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="260.6" cy="345.23" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="172.33" cy="165.87" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="292.06" cy="325.95" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="326.07" cy="128.96" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="328.85" cy="328.84" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="472.15" cy="189.46" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="356.9" cy="352.81" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="554.76" cy="324.28" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="365.52" cy="388.68" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="542.36" cy="481.9" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="351.4" cy="422.77" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="439.67" cy="602.13" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="319.94" cy="442.05" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="285.93" cy="639.04" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="283.15" cy="439.16" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="139.85" cy="578.54" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="255.1" cy="415.19" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="57.24" cy="443.72" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="246.48" cy="379.32" r="14.43" fill="none" stroke="#91959a" stroke-width="2.331"/>
+<circle cx="306" cy="384" r="153.93" fill="none" stroke="#7b8084" stroke-width="1.7" stroke-dasharray="5 10"/>
+<polyline points="299,384 313,384" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="306,377 306,391" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="169.81,312.26 195.97,338.42 158.97,338.42 121.97,338.42 95.81,312.26 69.64,286.1 106.64,286.1 143.64,286.1 169.81,312.26 195.97,338.42 158.97,338.42 132.81,312.26 169.81,312.26 206.81,312.26 243.81,312.26 260.6,345.23 225.41,333.79 219.63,297.25 213.84,260.71 208.05,224.16 237.98,245.91" stroke="#62656a" fill="none" stroke-width="17.39"/>
+<polyline points="169.81,312.26 195.97,338.42 158.97,338.42 121.97,338.42 95.81,312.26 69.64,286.1 106.64,286.1 143.64,286.1 169.81,312.26 195.97,338.42 158.97,338.42 132.81,312.26 169.81,312.26 206.81,312.26 243.81,312.26 260.6,345.23 225.41,333.79 219.63,297.25 213.84,260.71 208.05,224.16 237.98,245.91" stroke="#edf0f1" fill="none" stroke-width="3.1302"/>
+<polyline points="306,384 169.81,312.26" stroke="#cdd1d5" fill="none" stroke-width="2.3" stroke-dasharray="6 8"/>
+<circle cx="169.81" cy="312.26" r="37" fill="none" stroke="#f7c983" stroke-width="2.2" stroke-dasharray="4 6"/>
+<polyline points="132.81,312.26 169.81,312.26" stroke="#f7c983" fill="none" stroke-width="3"/>
+<circle cx="169.81" cy="312.26" r="11.36" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="169.81" cy="312.26" r="5.36" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="132.81" cy="312.26" r="8.88" fill="#f7c983" stroke="#383a3e" stroke-width="2.5"/>
+<polyline points="518,131 472,131 415,97 257,97 238.98,239.91" stroke="#cdd1d5" fill="none" stroke-width="2.2"/>
+<circle cx="238.98" cy="239.91" r="4" fill="#cdd1d5" stroke="#cdd1d5" stroke-width="1"/>
+<text x="537" y="137" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">下一组起点</text>
+<text x="537" y="170" fill="#aeb4b9" font-size="21" text-anchor="start" font-weight="400">与起点相隔 36°</text>
+<polyline points="595,330 576,330 554.76,324.28" stroke="#aeb4b9" fill="none" stroke-width="2.2"/>
+<circle cx="554.76" cy="324.28" r="4" fill="#aeb4b9" stroke="#aeb4b9" stroke-width="1"/>
+<text x="607" y="335" fill="#cdd1d5" font-size="23" text-anchor="start" font-weight="400">外圈 10 瓣</text>
+<polyline points="586,432 508,432 316,387" stroke="#aeb4b9" fill="none" stroke-width="2.2"/>
+<circle cx="316" cy="387" r="4" fill="#aeb4b9" stroke="#aeb4b9" stroke-width="1"/>
+<text x="601" y="439" fill="#cdd1d5" font-size="23" text-anchor="start" font-weight="400">旋转中心</text>
+<circle cx="601" cy="508" r="14" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="601" cy="508" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<text x="633" y="516" fill="#97e2c0" font-size="23" text-anchor="start" font-weight="400">轴心球</text>
+<circle cx="601" cy="555" r="11" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="633" y="563" fill="#f7c983" font-size="23" text-anchor="start" font-weight="400">移动球</text>
+<polyline points="587,603 615,603" stroke="#edf0f1" fill="none" stroke-width="4"/>
+<text x="633" y="611" fill="#edf0f1" font-size="23" text-anchor="start" font-weight="400">路径 20 步</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>先别数砖。找到左上方的绿圈，沿着白线看：这组路径既会绕到外圈的尖端，也会回到内圈，再进入右上方的下一组。<strong>一组路径并不是一瓣的外轮廓。</strong> 灰色虚圆经过每组起点，黄色虚圆则只表示两球的间距。</p>
 <ul>
 <li>第 3786 砖：160 个 <code>Floor</code>，可按 16 组、每组 10 份拆分。每份的初始方向相差 36°。<code>rz_ms</code> 标签还包含第 3842 砖的 20 个图片装饰，不能全算作砖。演示仅画路径骨架，不使用原图资源。</li>
 <li>第 3789 砖：两个 <code>Planet</code> 共用 <code>rz_bo</code>，轴心偏移为 <code>[0,0]</code> 和 <code>[1,0]</code>，缩放均为 100%，黑色、透明拖尾。演示把它们分色以方便观察。</li>
@@ -422,13 +541,138 @@ nav {
 </ul>
 <h2>为什么每一步都少了 0.45°？</h2>
 <p>第 3779 砖上，<code>rz_ms</code> 从 0° 线性转到 −180°，持续 200 拍。角速度 −0.9°/拍。每段运动 0.5 拍，所以每段都要额外加 −0.45°。起步例子如下：</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：第一步局部放大：把背景固定，B 从左方绕 A 逆时针转 135°，落在右下的 C" data-file="05b-step.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-label="固定雪花后，移动球绕旧轴心逆时针扫过一百三十五度，落在右下方" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>固定雪花后，移动球绕旧轴心逆时针扫过一百三十五度，落在右下方</title>
+<rect width="800" height="560" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 B</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">局部放大：第一步落在哪里？</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="373,252 472.7,351.7 331.7,351.7 190.7,351.7" stroke="#515459" fill="none" stroke-width="32"/>
+<polyline points="273.3,152.3 373,252 472.7,351.7 331.7,351.7" stroke="#515459" fill="none" stroke-width="32"/>
+<polyline points="232,252 373,252 514,252 655,252" stroke="#62656a" fill="none" stroke-width="32"/>
+<polyline points="232,252 373,252 472.7,351.7" stroke="#cdd1d5" fill="none" stroke-width="4"/>
+<circle cx="373" cy="252" r="141" fill="none" stroke="#81868a" stroke-width="2.5" stroke-dasharray="6 9"/>
+<polyline points="234.14,276.48 235.6,283.66 237.43,290.74 239.62,297.73 242.17,304.59 245.08,311.3 248.33,317.86 251.91,324.24 255.82,330.43 260.05,336.4 264.58,342.15 269.41,347.65 274.51,352.9 279.88,357.87 285.5,362.56 291.35,366.95 297.43,371.04 303.71,374.8 310.17,378.23 316.81,381.32 323.59,384.06 330.51,386.45 337.54,388.47 344.67,390.13 351.88,391.41 359.14,392.32 366.44,392.85 373.76,393 381.07,392.77 388.37,392.16 395.62,391.17 402.81,389.81 409.92,388.08 416.93,385.98 423.82,383.52 430.58,380.71 437.18,377.55 443.61,374.05 449.85,370.22 450.75,369.6" stroke="#f7c983" fill="none" stroke-width="3.3" stroke-dasharray="6 7"/>
+<polygon fill="#f7c983" points="455.88,366.07 447.94,381 439.1,368.14"/>
+<polyline points="373,252 232,252" stroke="#f7c983" fill="none" stroke-width="4"/>
+<polyline points="373,252 472.7,351.7" stroke="#97e2c0" fill="none" stroke-width="3" stroke-dasharray="7 7"/>
+<circle cx="472.7" cy="351.7" r="15" fill="#383a3e" stroke="#97e2c0" stroke-width="3"/>
+<circle cx="373" cy="252" r="22" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="373" cy="252" r="16" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<circle cx="232" cy="252" r="17" fill="#f7c983" stroke="#383a3e" stroke-width="3"/>
+<text x="42" y="152" fill="#f7c983" font-size="25" text-anchor="start" font-weight="400">B  移动球</text>
+<polyline points="64,169 127,169 211,244" stroke="#f7c983" fill="none" stroke-width="2.2"/>
+<circle cx="211" cy="244" r="4" fill="#f7c983" stroke="#f7c983" stroke-width="1"/>
+<text x="551" y="186" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">A  轴心</text>
+<polyline points="535,180 424,180 386,227" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="386" cy="227" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="40" y="361" fill="#f7c983" font-size="25" text-anchor="start" font-weight="400">转 135°</text>
+<polyline points="47,379 193,379 278.65,356.78" stroke="#f7c983" fill="none" stroke-width="2.2"/>
+<circle cx="278.65" cy="356.78" r="4" fill="#f7c983" stroke="#f7c983" stroke-width="1"/>
+<text x="560" y="365" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">C  下一落点</text>
+<polyline points="542,357 493.7,351.7" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="493.7" cy="351.7" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<polyline points="34,449 766,449" stroke="#515459" fill="none" stroke-width="2"/>
+<text x="37" y="493" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">固定背景看：B 从 A 的左侧，绕到 A 的右下方。</text>
+<text x="37" y="531" fill="#f7c983" font-size="23" text-anchor="start" font-weight="400">切回屏幕看：135° − 0.45° = 134.55°。</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>把背景暂时固定。B 起初在 A 左侧，沿黄弧从下方绕到 C。<strong>135° 是相对花瓣的转角，134.55° 是画面中的转角，674.55° 是事件要填写的终值。</strong> 最后一个数还要加上起始方向 540°。</p>
 <pre><code class="language-text">起始轴心  (−3.680914, 1.938898)   方向 540°
 半拍终点  (−3.665572, 1.967748)   540 + 135 − 0.45 = 674.55°
 立即换轴  (−2.964041, 1.255109)   674.55 − 180 = 494.55°
 再走半拍                         494.55 + 45 − 0.45 = 539.10°
 </code></pre>
-<p>把 160 段运动的背景补偿去掉，局部角度只剩四类：180° 共 64 次、135° 共 32 次、117° 共 16 次、45° 共 48 次。每 20 步的变化规律相同。将轴心逆旋转回局部坐标，会看到路径有反复经过的点；<strong>20 步不是 20 个不同的砖对象</strong>。</p>
+<h2>为什么 20 步不能直接数出 20 块砖？</h2>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：左上外瓣的前八步放大图：沿编号 0 到 7 走，第 8 步回到第 0 步的局部坐标" data-file="05c-revisit.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="502" viewBox="0 0 800 502" role="img" aria-label="背景固定后，八步依次经过编号一至七，再次经过相同的局部起点" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>背景固定后，八步依次经过编号一至七，再次经过相同的局部起点</title>
+<rect width="800" height="502" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 C</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">前八步：走过同一个点两次</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="559.46,269 676.46,386 511,386 345.54,386 228.54,269 111.54,152 277,152 442.46,152 559.46,269" stroke="#62656a" fill="none" stroke-width="32"/>
+<circle cx="559.46" cy="269" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="676.46" cy="386" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="511" cy="386" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="345.54" cy="386" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="228.54" cy="269" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="111.54" cy="152" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="277" cy="152" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="442.46" cy="152" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<circle cx="559.46" cy="269" r="4.5" fill="#aeb4b9" stroke="#62656a" stroke-width="2"/>
+<polyline points="559.46,269 676.46,386 511,386 345.54,386 228.54,269" stroke="#97e2c0" fill="none" stroke-width="6"/>
+<polyline points="228.54,269 111.54,152 277,152 442.46,152 559.46,269" stroke="#f7c983" fill="none" stroke-width="6"/>
+<polyline points="592.22,301.76 639.58,349.12" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="644.87,354.41 633.05,350.68 641.14,342.59"/>
+<polyline points="630.13,386 563.16,386" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="555.68,386 566.68,380.28 566.68,391.72"/>
+<circle cx="676.46" cy="386" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="710.46" y="394" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">1</text>
+<polyline points="464.67,386 397.69,386" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="390.21,386 401.21,380.28 401.21,391.72"/>
+<circle cx="511" cy="386" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="511" y="435" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">2</text>
+<polyline points="312.78,353.24 265.42,305.88" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="260.13,300.59 271.95,304.32 263.86,312.41"/>
+<circle cx="345.54" cy="386" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="345.54" y="435" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">3</text>
+<polyline points="195.78,236.24 148.42,188.88" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="143.13,183.59 154.95,187.32 146.86,195.41"/>
+<circle cx="228.54" cy="269" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="228.54" y="318" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">4</text>
+<polyline points="157.87,152 224.84,152" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="232.32,152 221.32,157.72 221.32,146.28"/>
+<circle cx="111.54" cy="152" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="77.54" y="160" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">5</text>
+<polyline points="323.33,152 390.31,152" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="397.79,152 386.79,157.72 386.79,146.28"/>
+<circle cx="277" cy="152" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="277" y="121" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">6</text>
+<polyline points="475.22,184.76 522.58,232.12" stroke="#edf0f1" fill="none" stroke-width="3"/>
+<polygon fill="#edf0f1" points="527.87,237.41 516.05,233.68 524.14,225.59"/>
+<circle cx="442.46" cy="152" r="8" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<text x="442.46" y="121" fill="#cdd1d5" font-size="24" text-anchor="middle" font-weight="400">7</text>
+<circle cx="559.46" cy="269" r="20" fill="#383a3e" stroke="#97e2c0" stroke-width="3.7"/>
+<circle cx="559.46" cy="269" r="14" fill="#edf0f1" stroke="#383a3e" stroke-width="1"/>
+<text x="604" y="248" fill="#97e2c0" font-size="26" text-anchor="start" font-weight="400">0 / 8</text>
+<text x="400" y="474" fill="#edf0f1" font-size="23" text-anchor="middle" font-weight="400">跟着箭头读：先走绿色四步，再走黄色四步。</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>这张图只画<strong>每次落脚的砖心</strong>，不是移动球在空中划过的圆弧。第 1 步就是上图的 A → C。顺着编号走，经过第 5 步的最外尖端，第 8 步又回到起点。此时过了 4 拍，整朵花已转了 −3.6°，所以只有固定背景后这两个点才重合。</p>
+<p>把 160 段运动的背景补偿去掉，局部角度只剩四类：180° 共 64 次、135° 共 32 次、117° 共 16 次、45° 共 48 次。每 20 步的变化规律相同。<strong>轨迹经过几次与摆放多少个对象是两个问题。</strong></p>
 <h2>80 拍的巧合可以反过来设计</h2>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：从同一条起始半径出发：固定背景时顺时针跨一瓣是 36°，加上背景的 9°，屏幕中相差 45°" data-file="05d-drift.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="526" viewBox="0 0 800 526" role="img" aria-label="以起始半径为基准，顺时针三十六度的瓣距再加九度背景转动" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>以起始半径为基准，顺时针三十六度的瓣距再加九度背景转动</title>
+<rect width="800" height="526" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 D</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">一组走完，为什么画面转过了 45°？</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="93,412 288.02,133.49" stroke="#cdd1d5" fill="none" stroke-width="3"/>
+<polyline points="93,412 414.48,301.31" stroke="#97e2c0" fill="none" stroke-width="3" stroke-dasharray="8 7"/>
+<polyline points="93,412 427.83,352.96" stroke="#f7c983" fill="none" stroke-width="3"/>
+<polyline points="288.02,133.49 302.32,144.08 316.06,155.4 329.18,167.42 341.66,180.12 353.46,193.45 364.54,207.38 374.87,221.87 384.44,236.89 393.2,252.38 401.14,268.31 408.24,284.63 414.48,301.31 419.83,318.28 424.29,335.52 427.83,352.96" stroke="#62656a" fill="none" stroke-width="2" stroke-dasharray="4 7"/>
+<polyline points="189.93,273.56 197.05,278.83 203.87,284.45 210.4,290.43 216.6,296.74 222.46,303.37 227.97,310.29 233.11,317.5 237.86,324.96 242.22,332.66 246.17,340.58 249.69,348.69 250.16,349.93" stroke="#97e2c0" fill="none" stroke-width="3.5"/>
+<polygon fill="#97e2c0" points="252.79,356.98 241.91,347.17 254.57,342.43"/>
+<polyline points="337.89,327.68 340.01,334.12 341.97,340.61 343.75,347.15 345.36,353.74 346.8,360.36 346.99,361.36" stroke="#f7c983" fill="none" stroke-width="4"/>
+<polygon fill="#f7c983" points="348.07,367.03 339,355.51 352.28,352.99"/>
+<circle cx="93" cy="412" r="6" fill="#edf0f1" stroke="#383a3e" stroke-width="2"/>
+<circle cx="288.02" cy="133.49" r="9" fill="#cdd1d5" stroke="#383a3e" stroke-width="2"/>
+<circle cx="414.48" cy="301.31" r="9" fill="#97e2c0" stroke="#383a3e" stroke-width="2"/>
+<circle cx="427.83" cy="352.96" r="9" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="189" y="348" fill="#97e2c0" font-size="23" text-anchor="middle" font-weight="400">36°</text>
+<text x="299" y="426" fill="#f7c983" font-size="23" text-anchor="start" font-weight="400">再转 9°</text>
+<polyline points="441.83,352.96 463,353 478,368" stroke="#f7c983" fill="none" stroke-width="2.2"/>
+<circle cx="478" cy="368" r="4" fill="#f7c983" stroke="#f7c983" stroke-width="1"/>
+<text x="494" y="377" fill="#f7c983" font-size="24" text-anchor="start" font-weight="400">屏幕中的下一组</text>
+<text x="494" y="411" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">合计顺时针 45°</text>
+<polyline points="426.48,298.31 466,260 478,260" stroke="#97e2c0" fill="none" stroke-width="2.2"/>
+<circle cx="478" cy="260" r="4" fill="#97e2c0" stroke="#97e2c0" stroke-width="1"/>
+<text x="494" y="266" fill="#97e2c0" font-size="24" text-anchor="start" font-weight="400">固定背景的下一瓣</text>
+<text x="494" y="300" fill="#cdd1d5" font-size="22" text-anchor="start" font-weight="400">一瓣占 360° ÷ 10</text>
+<polyline points="302.02,133.49 478,134" stroke="#cdd1d5" fill="none" stroke-width="2.2"/>
+<circle cx="478" cy="134" r="4" fill="#cdd1d5" stroke="#cdd1d5" stroke-width="1"/>
+<text x="494" y="142" fill="#edf0f1" font-size="24" text-anchor="start" font-weight="400">起始方向</text>
+<text x="93" y="457" fill="#aeb4b9" font-size="23" text-anchor="middle" font-weight="400">中心</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>这里从单步切换到整组。只比较<strong>相邻两组的起始半径</strong>，不累加球绕砖心转过的角度。为便于看清，图中把起始半径转到了右上方。</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -449,7 +693,92 @@ nav {
 <td>−45°</td>
 </tr>
 </tbody></table></div>
-<p>8 组后，路径在屏幕中共转 −360°。同时背景转了 −72°，恰好是两个瓣距。具有十重对称的几何骨架与起初重合，即使同一块实体砖没有回到原位置。若某一瓣有独特图标或特效，图形的几何闭合并不能保证每个像素也闭合。</p>
+<figure class="plate"><button type="button" class="expand" aria-label="放大：第 80 拍双视角对照：左侧黄点到起点还差两个瓣距，右侧黄点落在起点白色虚圈内" data-file="05e-frames.svg"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="526" viewBox="0 0 800 526" role="img" aria-label="白虚圈标起点，黄点标第八组的终点。局部仍差两瓣，屏幕上两点重合" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title>白虚圈标起点，黄点标第八组的终点。局部仍差两瓣，屏幕上两点重合</title>
+<rect width="800" height="526" rx="22" fill="#383a3e"/>
+<text x="32" y="51" fill="#97e2c0" font-size="22" text-anchor="start" font-weight="400">05 E</text>
+<text x="130" y="52" fill="#edf0f1" font-size="28" text-anchor="start" font-weight="600">第 80 拍：同一位置，还是同一瓣？</text>
+<polyline points="32,76 768,76" stroke="#515459" fill="none" stroke-width="1.5"/>
+<polyline points="400,100 400,425" stroke="#515459" fill="none" stroke-width="2"/>
+<polyline points="128.38,216.22 142.52,230.36 122.52,230.36 102.52,230.36 88.38,216.22 74.24,202.08 94.24,202.08 114.24,202.08 128.38,216.22 142.52,230.36 122.52,230.36 108.38,216.22 128.38,216.22 148.38,216.22 168.38,216.22 177.46,234.04 158.44,227.86 155.31,208.11 152.18,188.35 149.05,168.6 165.23,180.36" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="165.23,180.36 168.36,200.11 152.18,188.35 136,176.6 132.87,156.84 129.75,137.09 145.93,148.85 162.11,160.6 165.23,180.36 168.36,200.11 152.18,188.35 149.05,168.6 165.23,180.36 181.42,192.11 197.6,203.87 194.47,223.62 182.71,207.44 191.79,189.62 200.87,171.8 209.95,153.98 216.13,173" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="216.13,173 207.05,190.82 200.87,171.8 194.69,152.78 203.77,134.96 212.85,117.14 219.03,136.16 225.21,155.18 216.13,173 207.05,190.82 200.87,171.8 209.95,153.98 216.13,173 222.31,192.02 228.49,211.04 214.35,225.19 214.35,205.19 232.17,196.11 249.99,187.03 267.81,177.95 261.63,196.97" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="261.63,196.97 243.81,206.05 249.99,187.03 256.17,168.01 273.99,158.93 291.81,149.85 285.63,168.87 279.45,187.89 261.63,196.97 243.81,206.05 249.99,187.03 267.81,177.95 261.63,196.97 255.45,215.99 249.27,235.01 229.51,238.14 241.27,221.96 261.02,225.09 280.78,228.22 300.53,231.34 284.35,243.1" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="284.35,243.1 264.6,239.97 280.78,228.22 296.96,216.46 316.71,219.59 336.47,222.72 320.29,234.47 304.11,246.23 284.35,243.1 264.6,239.97 280.78,228.22 300.53,231.34 284.35,243.1 268.17,254.86 251.99,266.61 234.17,257.53 253.19,251.35 267.33,265.49 281.48,279.64 295.62,293.78 275.62,293.78" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="275.62,293.78 261.48,279.64 281.48,279.64 301.48,279.64 315.62,293.78 329.76,307.92 309.76,307.92 289.76,307.92 275.62,293.78 261.48,279.64 281.48,279.64 295.62,293.78 275.62,293.78 255.62,293.78 235.62,293.78 226.54,275.96 245.56,282.14 248.69,301.89 251.82,321.65 254.95,341.4 238.77,329.64" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="238.77,329.64 235.64,309.89 251.82,321.65 268,333.4 271.13,353.16 274.25,372.91 258.07,361.15 241.89,349.4 238.77,329.64 235.64,309.89 251.82,321.65 254.95,341.4 238.77,329.64 222.58,317.89 206.4,306.13 209.53,286.38 221.29,302.56 212.21,320.38 203.13,338.2 194.05,356.02 187.87,337" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="187.87,337 196.95,319.18 203.13,338.2 209.31,357.22 200.23,375.04 191.15,392.86 184.97,373.84 178.79,354.82 187.87,337 196.95,319.18 203.13,338.2 194.05,356.02 187.87,337 181.69,317.98 175.51,298.96 189.65,284.81 189.65,304.81 171.83,313.89 154.01,322.97 136.19,332.05 142.37,313.03" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="142.37,313.03 160.19,303.95 154.01,322.97 147.83,341.99 130.01,351.07 112.19,360.15 118.37,341.13 124.55,322.11 142.37,313.03 160.19,303.95 154.01,322.97 136.19,332.05 142.37,313.03 148.55,294.01 154.73,274.99 174.49,271.86 162.73,288.04 142.98,284.91 123.22,281.78 103.47,278.66 119.65,266.9" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="119.65,266.9 139.4,270.03 123.22,281.78 107.04,293.54 87.29,290.41 67.53,287.28 83.71,275.53 99.89,263.77 119.65,266.9 139.4,270.03 123.22,281.78 103.47,278.66 119.65,266.9 135.83,255.14 152.01,243.39 169.83,252.47 150.81,258.65 136.67,244.51 122.52,230.36 108.38,216.22 128.38,216.22" stroke="#515459" fill="none" stroke-width="9.6"/>
+<circle cx="74.24" cy="202.08" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="177.46" cy="234.04" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="129.75" cy="137.09" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="194.47" cy="223.62" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="212.85" cy="117.14" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="214.35" cy="225.19" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="291.81" cy="149.85" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="229.51" cy="238.14" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="336.47" cy="222.72" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="234.17" cy="257.53" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="329.76" cy="307.92" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="226.54" cy="275.96" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="274.25" cy="372.91" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="209.53" cy="286.38" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="191.15" cy="392.86" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="189.65" cy="284.81" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="112.19" cy="360.15" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="174.49" cy="271.86" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="67.53" cy="287.28" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="169.83" cy="252.47" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="202" cy="255" r="83.21" fill="none" stroke="#7b8084" stroke-width="1.7" stroke-dasharray="5 10"/>
+<polyline points="195,255 209,255" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="202,248 202,262" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<circle cx="128.38" cy="216.22" r="15" fill="none" stroke="#edf0f1" stroke-width="2.5" stroke-dasharray="4 5"/>
+<circle cx="142.37" cy="313.03" r="9" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<polyline points="134.87,304.17 132.48,300.72 130.27,297.16 128.23,293.49 126.39,289.73 124.73,285.87 123.27,281.94 122.02,277.93 120.96,273.87 120.11,269.77 119.47,265.62 119.04,261.45 118.82,257.26 118.82,253.06 119.02,248.87 119.43,244.7 120.06,240.55 120.89,236.44 121.05,235.83" stroke="#f7c983" fill="none" stroke-width="3" stroke-dasharray="5 5"/>
+<polygon fill="#f7c983" points="121.93,232.38 124.75,244.45 113.66,241.62"/>
+<text x="202" y="445" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">固定背景</text>
+<text x="202" y="485" fill="#f7c983" font-size="23" text-anchor="middle" font-weight="400">8 × 36° = 288°</text>
+<polyline points="524.38,216.22 538.52,230.36 518.52,230.36 498.52,230.36 484.38,216.22 470.24,202.08 490.24,202.08 510.24,202.08 524.38,216.22 538.52,230.36 518.52,230.36 504.38,216.22 524.38,216.22 544.38,216.22 564.38,216.22 573.46,234.04 554.44,227.86 551.31,208.11 548.18,188.35 545.05,168.6 561.23,180.36" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="561.23,180.36 564.36,200.11 548.18,188.35 532,176.6 528.87,156.84 525.75,137.09 541.93,148.85 558.11,160.6 561.23,180.36 564.36,200.11 548.18,188.35 545.05,168.6 561.23,180.36 577.42,192.11 593.6,203.87 590.47,223.62 578.71,207.44 587.79,189.62 596.87,171.8 605.95,153.98 612.13,173" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="612.13,173 603.05,190.82 596.87,171.8 590.69,152.78 599.77,134.96 608.85,117.14 615.03,136.16 621.21,155.18 612.13,173 603.05,190.82 596.87,171.8 605.95,153.98 612.13,173 618.31,192.02 624.49,211.04 610.35,225.19 610.35,205.19 628.17,196.11 645.99,187.03 663.81,177.95 657.63,196.97" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="657.63,196.97 639.81,206.05 645.99,187.03 652.17,168.01 669.99,158.93 687.81,149.85 681.63,168.87 675.45,187.89 657.63,196.97 639.81,206.05 645.99,187.03 663.81,177.95 657.63,196.97 651.45,215.99 645.27,235.01 625.51,238.14 637.27,221.96 657.02,225.09 676.78,228.22 696.53,231.34 680.35,243.1" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="680.35,243.1 660.6,239.97 676.78,228.22 692.96,216.46 712.71,219.59 732.47,222.72 716.29,234.47 700.11,246.23 680.35,243.1 660.6,239.97 676.78,228.22 696.53,231.34 680.35,243.1 664.17,254.86 647.99,266.61 630.17,257.53 649.19,251.35 663.33,265.49 677.48,279.64 691.62,293.78 671.62,293.78" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="671.62,293.78 657.48,279.64 677.48,279.64 697.48,279.64 711.62,293.78 725.76,307.92 705.76,307.92 685.76,307.92 671.62,293.78 657.48,279.64 677.48,279.64 691.62,293.78 671.62,293.78 651.62,293.78 631.62,293.78 622.54,275.96 641.56,282.14 644.69,301.89 647.82,321.65 650.95,341.4 634.77,329.64" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="634.77,329.64 631.64,309.89 647.82,321.65 664,333.4 667.13,353.16 670.25,372.91 654.07,361.15 637.89,349.4 634.77,329.64 631.64,309.89 647.82,321.65 650.95,341.4 634.77,329.64 618.58,317.89 602.4,306.13 605.53,286.38 617.29,302.56 608.21,320.38 599.13,338.2 590.05,356.02 583.87,337" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="583.87,337 592.95,319.18 599.13,338.2 605.31,357.22 596.23,375.04 587.15,392.86 580.97,373.84 574.79,354.82 583.87,337 592.95,319.18 599.13,338.2 590.05,356.02 583.87,337 577.69,317.98 571.51,298.96 585.65,284.81 585.65,304.81 567.83,313.89 550.01,322.97 532.19,332.05 538.37,313.03" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="538.37,313.03 556.19,303.95 550.01,322.97 543.83,341.99 526.01,351.07 508.19,360.15 514.37,341.13 520.55,322.11 538.37,313.03 556.19,303.95 550.01,322.97 532.19,332.05 538.37,313.03 544.55,294.01 550.73,274.99 570.49,271.86 558.73,288.04 538.98,284.91 519.22,281.78 499.47,278.66 515.65,266.9" stroke="#515459" fill="none" stroke-width="9.6"/>
+<polyline points="515.65,266.9 535.4,270.03 519.22,281.78 503.04,293.54 483.29,290.41 463.53,287.28 479.71,275.53 495.89,263.77 515.65,266.9 535.4,270.03 519.22,281.78 499.47,278.66 515.65,266.9 531.83,255.14 548.01,243.39 565.83,252.47 546.81,258.65 532.67,244.51 518.52,230.36 504.38,216.22 524.38,216.22" stroke="#515459" fill="none" stroke-width="9.6"/>
+<circle cx="470.24" cy="202.08" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="573.46" cy="234.04" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="525.75" cy="137.09" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="590.47" cy="223.62" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="608.85" cy="117.14" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="610.35" cy="225.19" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="687.81" cy="149.85" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="625.51" cy="238.14" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="732.47" cy="222.72" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="630.17" cy="257.53" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="725.76" cy="307.92" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="622.54" cy="275.96" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="670.25" cy="372.91" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="605.53" cy="286.38" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="587.15" cy="392.86" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="585.65" cy="284.81" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="508.19" cy="360.15" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="570.49" cy="271.86" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="463.53" cy="287.28" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="565.83" cy="252.47" r="7.8" fill="none" stroke="#91959a" stroke-width="1.26"/>
+<circle cx="598" cy="255" r="83.21" fill="none" stroke="#7b8084" stroke-width="1.7" stroke-dasharray="5 10"/>
+<polyline points="591,255 605,255" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<polyline points="598,248 598,262" stroke="#aeb4b9" fill="none" stroke-width="2"/>
+<circle cx="524.38" cy="216.22" r="15" fill="none" stroke="#edf0f1" stroke-width="2.5" stroke-dasharray="4 5"/>
+<circle cx="524.38" cy="216.22" r="9" fill="#f7c983" stroke="#383a3e" stroke-width="2"/>
+<text x="598" y="445" fill="#edf0f1" font-size="25" text-anchor="middle" font-weight="400">屏幕视角</text>
+<text x="598" y="485" fill="#97e2c0" font-size="23" text-anchor="middle" font-weight="400">8 × 45° = 360°</text>
+</svg><span>点图放大 ↗</span></button></figure>
+<p>白色虚圈标记开头的轴心，黄点标记第 8 组结束时即将成为新轴心的落点。左图的虚线箭头标出<strong>还差的 72°</strong>。右图中，背景自己已经顺时针转了这 72°，刚好补足一整圈。</p>
+<p>十重对称的几何骨架与起初重合，即使同一块实体砖没有回到原位置。若某一瓣有独特图标或特效，几何闭合并不能保证每个像素也闭合。</p>
 <p>给定 n 瓣、每组 τ 拍、每组在局部顺时针走一瓣，希望 q 组在屏幕上顺时针走完一圈，可取：</p>
 <pre><code class="language-text">ω = (−360°/q + 360°/n) / τ
 n = 10，q = 8，τ = 10  →  ω = −0.9°/拍
@@ -458,7 +787,43 @@ n = 10，q = 8，τ = 10  →  ω = −0.9°/拍
 <h2>原谱如何复用？</h2>
 <p>首轮在第 3779 砖写入 320 个 <code>MoveDecorations</code>，每步一个零时长重置、一个半拍线性运动；<code>angleOffset</code> 每次加 90°。<code>RepeatEvents</code> 按拍重复一次，间隔 80，筛选事件标签 <code>rzrp</code>。前 310 个事件带此标签，最后 10 个不带，因此第二轮复用 155 步，不是完整 160 步。第 5075 砖另有收尾动作。</p>
 <p>对首轮关键点做局部砖心、弦端和换轴校验，最大偏差约 <code>1.07 × 10⁻⁶</code> 格。演示只展现完整首轮，按拍慢放，不重演前景变速、透明度和收尾。到第 80 拍显示的是末步换轴前的状态，两个角色的颜色可能与起点相反，比较的是两球的位置集合。</p>
-<nav><a href="04-pivot.html">← 上一章</a><a href="06-snow.html">下一章：从半瓣拼出整圈 →</a></nav></article></div></main><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
+<nav><a href="04-pivot.html">← 上一章</a><a href="06-snow.html">下一章：从半瓣拼出整圈 →</a></nav></article></div></main><script>// No network request is needed, even when the chapter is opened via file://.
+(() => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "viewer";
+  dialog.setAttribute("aria-label", "放大图解");
+  dialog.innerHTML = `<div class="row"><button data-zoom="1">适应</button><button data-zoom="1.5">1.5×</button><button data-zoom="2">2×</button><button data-zoom="3">3×</button><button class="dismiss">关闭</button></div><div class="sheet" tabindex="0"></div>`;
+  document.body.append(dialog);
+  const sheet = dialog.querySelector(".sheet");
+  const scales = dialog.querySelectorAll("[data-zoom]");
+  function scale(factor) {
+    const x =
+      (sheet.scrollLeft + sheet.clientWidth / 2) / (sheet.scrollWidth || 1);
+    const y =
+      (sheet.scrollTop + sheet.clientHeight / 2) / (sheet.scrollHeight || 1);
+    sheet.firstElementChild.style.width = factor * 100 + "%";
+    sheet.scrollLeft = x * sheet.scrollWidth - sheet.clientWidth / 2;
+    sheet.scrollTop = y * sheet.scrollHeight - sheet.clientHeight / 2;
+    scales.forEach((b) =>
+      b.setAttribute("aria-pressed", Number(b.dataset.zoom) === factor),
+    );
+  }
+  scales.forEach((b) => (b.onclick = () => scale(Number(b.dataset.zoom))));
+  dialog.querySelector(".dismiss").onclick = () => dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  document.querySelectorAll(".expand").forEach(
+    (b) =>
+      (b.onclick = () => {
+        sheet.replaceChildren(b.querySelector("svg").cloneNode(true));
+        dialog.showModal();
+        scale(1);
+        sheet.scrollLeft = sheet.scrollTop = 0;
+      }),
+  );
+})();
+</script><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
 (()=>{
 'use strict';
 // Mathematical coordinates: +x right, +y up, angles in degrees.
