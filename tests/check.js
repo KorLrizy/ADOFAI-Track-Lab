@@ -103,9 +103,28 @@ for (const file of ["index.html", "guide.html", ...pages]) {
     runScripts: "dangerously",
     pretendToBeVisual: true,
     virtualConsole: vc,
+    beforeParse(window) {
+      window.scrollTo = () => {};
+    },
   });
   const w = dom.window,
     d = w.document;
+  if (file === 'index.html') {
+    assert.equal(d.querySelectorAll('.entry').length, 6);
+    assert.equal(d.querySelectorAll('#drawing [data-part="tip"]').length, 8);
+    for (const anchor of d.querySelectorAll('.entry > a, .guide')) {
+      w.location.hash = anchor.hash;
+      w.dispatchEvent(new w.HashChangeEvent('hashchange'));
+      assert.equal(d.querySelector('#contents [aria-current]').hash,anchor.hash);
+      assert(d.querySelector('article .expand svg'));
+      if (anchor.hash !== '#guide') assert(d.querySelector('#board svg'));
+    }
+    assert(d.querySelector('article code.event'));
+    assert.deepEqual(errors, []);
+    w.close();
+    console.log('OK single-file reader, six routes and guide');
+    continue;
+  }
   if (file !== "index.html") {
     // jsdom has no modal implementation; test the actual cloned image and scale controls.
     const dialog = d.querySelector(".viewer");

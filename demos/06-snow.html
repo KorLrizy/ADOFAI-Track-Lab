@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><title>从半瓣拼出整圈 · ADOFAI 轨道研究室</title><meta name="description" content="用一个可编辑的半瓣理解镜像、复制和自动闭合。"><style>:root {
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><title>从半瓣拼出整圈 · ADOFAI 轨道研究室</title><script>if(location.protocol==='https:'||location.protocol==='http:')location.replace('../#06-snow')</script><meta name="description" content="用一个可编辑的半瓣理解镜像、复制和自动闭合。"><style>:root {
   color-scheme: dark;
   --bg: #091321;
   --panel: #101f32;
@@ -866,7 +866,7 @@ function stop() {
 }
 function tick(now) {
   if (!running) return;
-  clock = Math.min(limit, clock + (rate * Math.min(100, now - last)) / 1000);
+  clock = Math.min(limit, clock + (rate * Math.max(0, Math.min(100, now - last))) / 1000);
   last = now;
   draw();
   if (clock === limit) stop();

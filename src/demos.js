@@ -74,7 +74,7 @@ function stop() {
 }
 function tick(now) {
   if (!running) return;
-  clock = Math.min(limit, clock + (rate * Math.min(100, now - last)) / 1000);
+  clock = Math.min(limit, clock + (rate * Math.max(0, Math.min(100, now - last))) / 1000);
   last = now;
   draw();
   if (clock === limit) stop();

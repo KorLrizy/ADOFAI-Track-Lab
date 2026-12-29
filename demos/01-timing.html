@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><title>长方形与三角形 · ADOFAI 轨道研究室</title><meta name="description" content="同样的 30 拍，为什么一边走三圈，另一边只走两圈？"><style>:root {
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><title>长方形与三角形 · ADOFAI 轨道研究室</title><script>if(location.protocol==='https:'||location.protocol==='http:')location.replace('../#01-timing')</script><meta name="description" content="同样的 30 拍，为什么一边走三圈，另一边只走两圈？"><style>:root {
   color-scheme: dark;
   --bg: #091321;
   --panel: #101f32;
@@ -854,7 +854,7 @@ function stop() {
 }
 function tick(now) {
   if (!running) return;
-  clock = Math.min(limit, clock + (rate * Math.min(100, now - last)) / 1000);
+  clock = Math.min(limit, clock + (rate * Math.max(0, Math.min(100, now - last))) / 1000);
   last = now;
   draw();
   if (clock === limit) stop();
