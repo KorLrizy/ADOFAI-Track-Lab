@@ -1,0 +1,7 @@
+node_modules/
+*.adofai
+*.rime.json
+*.ogg
+*.mp3
+*.zip
+.DS_Store

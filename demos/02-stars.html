@@ -1,0 +1,1064 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><title>楼梯折成星形 · ADOFAI 轨道研究室</title><meta name="description" content="不改长短间隔，找出五角星的 216 BPM。"><style>:root {
+  color-scheme: dark;
+  --bg: #091321;
+  --panel: #101f32;
+  --line: #263d55;
+  --ink: #edf4fd;
+  --muted: #a6bed6;
+  --ice: #89e0ed;
+  --gold: #ffce88;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.8 system-ui,
+    "Noto Sans SC",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main,
+footer {
+  width: min(1120px, 93%);
+  margin: auto;
+}
+header,
+footer,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+header,
+footer {
+  padding: 18px 0;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 46px;
+  color: var(--muted);
+  padding-bottom: 40px;
+}
+footer span {
+  margin-right: auto;
+  letter-spacing: 1px;
+  font: 12px monospace;
+}
+.eyebrow,
+.brand,
+.card span {
+  font:
+    600 13px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 1.1px;
+  color: var(--gold);
+}
+.brand {
+  color: var(--ice);
+}
+h1,
+h2 {
+  line-height: 1.35;
+  margin: 10px 0 16px;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(25px, 3.3vw, 39px);
+}
+h2 {
+  font-size: 22px;
+}
+a {
+  color: var(--ice);
+  text-underline-offset: 4px;
+}
+header a,
+footer a,
+nav a,
+.card,
+.go {
+  text-decoration: none;
+}
+a:hover {
+  color: white;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.hero {
+  padding: clamp(34px, 6vw, 80px) 0 44px;
+  background: radial-gradient(ellipse at 68% 50%, #11394a77, transparent 65%);
+}
+.hero h1 {
+  font-size: clamp(36px, 6vw, 66px);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+.hero p,
+.notes p,
+.card p {
+  color: var(--muted);
+  max-width: 610px;
+  margin: 8px 0;
+}
+.go {
+  display: inline-block;
+  padding: 10px 19px;
+  margin-top: 15px;
+  font-weight: 650;
+  border-radius: 12px;
+  color: var(--bg);
+  background: var(--ice);
+}
+.go:hover {
+  background: white;
+  color: var(--bg);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.card,
+.lab {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  padding: 20px;
+  color: var(--ink);
+}
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card:hover {
+  border-color: var(--ice);
+}
+.card h2 {
+  margin: 8px 0;
+}
+.card p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.card svg {
+  width: 40%;
+  flex-shrink: 0;
+}
+.notes {
+  margin: 40px 0;
+}
+.notes p {
+  max-width: 780px;
+}
+.lesson .eyebrow {
+  margin-top: 32px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(345px, 44%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 50px);
+}
+article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+article p:first-child {
+  margin-top: 0;
+}
+article p,
+article ul,
+article ol {
+  color: #cedeef;
+  margin: 14px 0;
+}
+article h2 {
+  margin-top: 32px;
+}
+li + li {
+  margin-top: 9px;
+}
+ul,
+ol {
+  padding-left: 23px;
+}
+strong {
+  color: var(--ink);
+}
+.lab {
+  position: sticky;
+  top: 12px;
+  min-width: 0;
+  padding: 14px;
+}
+.lab p {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+#board {
+  background-color: #0a1626;
+  border-radius: 13px;
+  overflow: hidden;
+  background-image: radial-gradient(#2b4359aa 0.75px, transparent 0.85px);
+  background-size: 18px 18px;
+  text-align: center;
+}
+#board svg {
+  display: block;
+  width: 100%;
+  max-height: clamp(222px, 38vh, 345px);
+}
+#board.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+#board.pair div {
+  min-width: 0;
+  padding: 14px 0;
+}
+#board.pair div + div {
+  border-left: 1px solid var(--line);
+}
+#board b {
+  font-size: 15px;
+}
+#board small {
+  font-size: 12px;
+  color: var(--muted);
+}
+#status,
+.row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#status {
+  gap: 3px 14px;
+  padding: 12px 1px;
+  color: var(--ice);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#status span:first-child {
+  color: var(--gold);
+}
+#controls {
+  display: grid;
+  gap: 8px;
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: #1a3046;
+  border-radius: 11px;
+  border: 1px solid #304d66;
+  min-height: 44px;
+  padding: 6px 10px;
+  cursor: pointer;
+  flex: 1;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+button[aria-pressed="true"],
+button:hover {
+  color: var(--ice);
+  border-color: #62c0d3;
+  background: #143949;
+}
+button#play {
+  background: var(--ice);
+  color: #0a2430;
+  font-weight: bold;
+  border-color: var(--ice);
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+input {
+  accent-color: var(--ice);
+  min-width: 0;
+  flex: 1;
+  height: 34px;
+  margin: 0;
+}
+.table {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+}
+th,
+td {
+  text-align: left;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  min-width: 70px;
+}
+th {
+  color: var(--ice);
+  background: var(--panel);
+}
+td {
+  color: #c6dbec;
+}
+code {
+  font:
+    0.9em/1.7 ui-monospace,
+    monospace;
+  color: var(--gold);
+}
+pre,
+blockquote {
+  border-radius: 12px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  font-size: 15px;
+  background: var(--panel);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+blockquote {
+  border-left: 3px solid var(--gold);
+}
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+nav {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 32px;
+}
+@media (max-width: 840px) {
+  .grid,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab {
+    position: static;
+  }
+  .lesson .eyebrow {
+    margin-top: 19px;
+  }
+  main,
+  footer {
+    max-width: 660px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .card h2 {
+    font-size: 19px;
+  }
+  .hero {
+    padding-bottom: 30px;
+  }
+  .card svg {
+    width: 35%;
+  }
+  header {
+    padding: 14px 0;
+  }
+  article h2 {
+    font-size: 20px;
+  }
+  .lab {
+    padding: 10px;
+  }
+  th,
+  td {
+    padding: 7px;
+    font-size: 13px;
+  }
+  nav {
+    font-size: 13px;
+  }
+  .row {
+    gap: 5px;
+  }
+  button {
+    padding: 5px 8px;
+  }
+}
+@media (max-height: 690px) {
+  .lab {
+    position: static;
+  }
+}
+</style></head><body data-demo="star"><main class="lesson"><header><a href="../index.html">← 轨道研究室</a><a href="02-stars.html" download>保存本章 HTML ↓</a></header><div class="eyebrow">02　/　等时变换</div><h1>把附点楼梯折成一颗星</h1><div class="columns"><section class="lab"><div id="board" role="img" aria-label="楼梯折成星形交互图"></div><noscript>请使用支持 JavaScript 的浏览器打开。</noscript><div id="status"></div><div id="controls"></div><p class="hint">切换角数或拖动 BPM。点播放从头描绘，金点表示已走到的位置。</p></section><article><p>先选「楼梯」，再选「五角」，最后按「播放」。同一组长短间隔，在平面上可以一直走远，也可以原地绕圈。</p>
+<h2>先看两步，而不是一块砖</h2>
+<p>以 180 BPM 的 1.5 拍与 0.5 拍为练习。长间隔 500 ms，短间隔约 166.67 ms，二者相加是 2/3 秒。演示放慢了速度，保留 3:1 的时间比例。</p>
+<p>把轨道速度设成 B，在默认顺时针双球条件下，有效转角数值分别为 <code>1.5B</code> 与 <code>0.5B</code> 度。因此每两步的方向变化是：</p>
+<pre><code class="language-text">Δ = (180 − 1.5B) + (180 − 0.5B) = 360 − 2B
+</code></pre>
+<p>让两步合起来向右转 72°，就有 <code>360 − 2B = −72</code>，即 B = 216。此时长步右拐 144°，短步左拐 72°，反复五组，得到十条边的五角星外轮廓。这里的「长、短」指时间，<strong>每一步的长度始终是 1</strong>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>BPM</th>
+<th>球的转角（长 / 短）</th>
+<th>两步净转向</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>180</td>
+<td>270° / 90°</td>
+<td>0°</td>
+<td>楼梯平移</td>
+</tr>
+<tr>
+<td>198</td>
+<td>297° / 99°</td>
+<td>−36°</td>
+<td>十角，20 步</td>
+</tr>
+<tr>
+<td>202.5</td>
+<td>303.75° / 101.25°</td>
+<td>−45°</td>
+<td>八角，16 步</td>
+</tr>
+<tr>
+<td>210</td>
+<td>315° / 105°</td>
+<td>−60°</td>
+<td>六角，12 步</td>
+</tr>
+<tr>
+<td>216</td>
+<td>324° / 108°</td>
+<td>−72°</td>
+<td>五角，10 步</td>
+</tr>
+<tr>
+<td>225</td>
+<td>337.5° / 112.5°</td>
+<td>−90°</td>
+<td>四角，8 步</td>
+</tr>
+</tbody></table></div>
+<h2>为什么回到原方向也能回到原点？</h2>
+<p>关键是<strong>每组完全相同</strong>。设第一组的合位移为向量 D。后面每组的合位移都是 D 旋转 Δ 的整数倍。若 <code>Δ = 360° × p/q</code>，p 与 q 互质且 q 大于 1，q 个旋转后的向量之和为零。负角度也成立。</p>
+<p>如果 Δ 为零，D 不为零，就像楼梯那样不断平移。若各组形状不一致，光看总转角不能判断是否闭合；还要把每一步的位移相加。闭合也不保证没有自交或重叠。</p>
+<h2>为什么不是五条线的五芒星？</h2>
+<p>这里方向一左一右，形成外凸和内凹的交替。想要五条直线交叉的五芒星，需要每步同向转 144°。下一章提供了两者的对照。自由拖动时最多预览 20 组，未在这段内闭合不代表永远不会闭合。</p>
+<nav><a href="01-timing.html">← 上一章</a><a href="03-curves.html">下一章：等间隔几何生成器 →</a></nav></article></div></main><footer><span>TRACK LAB　/　01—06</span><a href="../guide.html">事件速查与进阶练习</a><a href="https://github.com/KorLrizy/ADOFAI-Track-Lab">GitHub 源码 ↗</a><a href="https://korlrizy.github.io/Rime-Studio/">霜翎编辑器 ↗</a></footer><script>
+(()=>{
+'use strict';
+// Mathematical coordinates: +x right, +y up, angles in degrees.
+const rad = Math.PI / 180,
+  add = ([x, y], [u, v]) => [x + u, y + v],
+  mul = ([x, y], s) => [s * x, s * y];
+const unit = (a) => [Math.cos(a * rad), Math.sin(a * rad)];
+function rotate([x, y], a) {
+  const [c, s] = unit(a);
+  return [x * c - y * s, x * s + y * c];
+}
+const lerp = (a, b, t) => add(mul(a, 1 - t), mul(b, t));
+const dist = (a, b = [0, 0]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function walk(turns, dir = 0) {
+  const pts = [[0, 0]],
+    dirs = [];
+  for (const d of turns) {
+    dir += d;
+    dirs.push(dir);
+    pts.push(add(pts.at(-1), unit(dir)));
+  }
+  return { pts, dirs };
+}
+const repeat = (arr, n) =>
+  Array.from({ length: n }, (_, i) => arr[i % arr.length]);
+// Compare 30 intervals, without inventing a wrap at an intermediate BPM.
+const meter = [1.5, 1.5, 1, 1];
+function bending(bpm) {
+  return walk(repeat(meter, 32).map((d) => 180 - (180 * d * bpm) / 276));
+}
+function beatState(bpm, t) {
+  let k = 0,
+    u = t;
+  while (k < 31 && u >= meter[k % 4]) {
+    u -= meter[k % 4];
+    k++;
+  }
+  const { pts, dirs } = bending(bpm),
+    anchor = pts[k];
+  const angle = (k ? dirs[k - 1] : 0) + 180 - (180 * u * bpm) / 276;
+  return { k, anchor, ball: add(anchor, unit(angle)), pts };
+}
+function stairs(b) {
+  const per = 360 - 2 * b;
+  let groups = Array.from({ length: 20 }, (_, i) => i + 1).find(
+    (i) =>
+      Math.abs((per * i) / 360 - Math.round((per * i) / 360)) < 1e-8 &&
+      per !== 0,
+  );
+  const n = groups ? groups * 2 : b === 180 ? 12 : 40;
+  const path = walk(repeat([180 - 1.5 * b, 180 - 0.5 * b], n));
+  const p = path.pts,
+    center = mul(p.slice(0, -1).reduce(add, [0, 0]), 1 / n);
+  const phase = groups ? 90 - Math.atan2(-center[1], -center[0]) / rad : 0;
+  return { pts: p.map((v) => rotate(v, phase)), per, groups, n };
+}
+function equal(mode, v) {
+  const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  let turns;
+  if (mode === 0) turns = Array(v).fill(360 / v);
+  if (mode === 1) turns = Array(v).fill((360 * Math.floor(v / 2)) / v);
+  if (mode === 2) turns = seq(36, (i) => v * Math.sin((i * Math.PI) / 6));
+  if (mode === 3)
+    turns = seq(Math.min(55, Math.floor(165 / v)), (i) => (i + 1) * v);
+  if (mode === 4) turns = seq(v * 6, (i) => (Math.floor(i / v) % 2 ? -60 : 60));
+  if (mode === 5) turns = repeat([95, 95, -95, -95 + 360 / v], 4 * v);
+  const path = walk(
+    turns,
+    mode === 2 ? -v * 1.8660254 : mode === 4 ? -v * 30 : 0,
+  );
+  return { ...path, turns, bpms: turns.map((a) => 180 - a) };
+}
+const triangle = Array.from({ length: 12 }, (_, i) => {
+  const [x, y, a] = [
+    [-0.55, -1.587713, 0],
+    [0.55, -1.587713, 0],
+    [1.65, -1.587713, 0],
+    [0.55, -2.222799, 60],
+  ][i % 4];
+  return rotate([1.8 * x, 1.8 * y], a + 120 * Math.floor(i / 4));
+});
+function swap(t, before = false, compensate = true) {
+  const next = t > 1.5 || (t === 1.5 && !before),
+    f = (t - (next ? 1.5 : 0)) / 1.5;
+  const a = next ? [-1.489639, -2.632219] : [0.582625, -2.967852],
+    b = next ? [-1.598558, -2.567531] : [0.457833, -2.989647];
+  const angle = (next ? -10.4 : -8) + f * (compensate ? 177.6 : 180),
+    anchor = compensate ? lerp(a, b, f) : a;
+  return {
+    anchor,
+    ball: add(anchor, mul(unit(angle), 1.98)),
+    angle,
+    phi: -8 - 1.6 * t,
+    next,
+  };
+}
+const motif = [
+  135, 45, 180, 135, 180, 45, 180, 135, 180, 45, 135, 45, 180, 180, 117, 45,
+  117, 180, 180, 45,
+];
+const petal = [[-3.680914, 1.938898]],
+  head = [];
+let heading = 180;
+for (const d of motif) {
+  head.push(heading);
+  heading += d;
+  petal.push(add(petal.at(-1), unit(heading)));
+  heading -= 180;
+}
+function wheel(t, local = false) {
+  const k = Math.min(159, Math.floor(2 * t)),
+    u = 2 * t - k,
+    g = Math.floor(k / 20),
+    j = k % 20,
+    phi = -0.9 * t;
+  const origin = -36 * g - 0.45 * k;
+  const a = lerp(rotate(petal[j], origin), rotate(petal[j], origin - 0.45), u);
+  const anchor = local ? rotate(a, -phi) : a;
+  const angle = head[j] - 36 * g + motif[j] * u + (local ? 0 : phi);
+  return {
+    phi: local ? 0 : phi,
+    anchor,
+    ball: add(anchor, unit(angle)),
+    j,
+    group: g,
+    angle,
+  };
+}
+// A displacement D joining adjacent petals satisfies (R - I) P = D.
+function snow(n, half) {
+  const a = [
+    ...half
+      .slice()
+      .reverse()
+      .map((x) => 90 - x),
+    ...half.map((x) => x - 90),
+  ];
+  const [dx, dy] = a.map(unit).reduce(add, [0, 0]),
+    u = 0.5 / Math.tan(Math.PI / n);
+  const start = [-dx / 2 - dy * u, -dy / 2 + dx * u];
+  const part = [start];
+  for (const h of a) part.push(add(part.at(-1), unit(h)));
+  return {
+    a,
+    part,
+    petals: Array.from({ length: n }, (_, i) =>
+      part.map((p) => rotate(p, (-360 * i) / n)),
+    ),
+  };
+}
+
+const $ = (id) => document.getElementById(id),
+  board = $("board"),
+  ctl = $("controls"),
+  out = $("status");
+const fmt = (x, n = 3) => String(+x.toFixed(n)),
+  ice = "#83dbed",
+  gold = "#ffc576",
+  pink = "#fb8eaa",
+  low = "#416688",
+  fog = "#8faec8";
+let running = false,
+  last = 0,
+  frame = 0,
+  clock = 0,
+  limit = 1,
+  rate = 1,
+  draw = () => {},
+  atEnd = false;
+function btn(text, action, parent = ctl) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.onclick = () => {
+    stop();
+    action();
+    draw();
+  };
+  parent.append(b);
+  return b;
+}
+function row() {
+  const el = document.createElement("div");
+  el.className = "row";
+  ctl.append(el);
+  return el;
+}
+function choices(arr, on, index = 0) {
+  const box = row();
+  const buttons = arr.map((text, i) =>
+    btn(
+      text,
+      () => {
+        update(i);
+        on(i);
+      },
+      box,
+    ),
+  );
+  function update(i) {
+    buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+  }
+  update(index);
+  return update;
+}
+function slider(label, min, max, step, value, action) {
+  const l = document.createElement("label"),
+    name = document.createElement("span"),
+    input = document.createElement("input");
+  name.textContent = label;
+  input.type = "range";
+  Object.assign(input, { min, max, step, value });
+  l.append(name, input);
+  ctl.append(l);
+  input.oninput = () => {
+    stop();
+    action(+input.value);
+    draw();
+  };
+  return input;
+}
+function stop() {
+  running = false;
+  cancelAnimationFrame(frame);
+  if ($("play")) $("play").textContent = "播放";
+}
+function tick(now) {
+  if (!running) return;
+  clock = Math.min(limit, clock + (rate * Math.min(100, now - last)) / 1000);
+  last = now;
+  draw();
+  if (clock === limit) stop();
+  else frame = requestAnimationFrame(tick);
+}
+function player(end, speed, start, extra, label = "进度") {
+  clock = start;
+  limit = end;
+  rate = speed;
+  const bar = slider(label, 0, end, 0.001, start, (v) => {
+    clock = v;
+    atEnd = false;
+  });
+  bar.id = "seek";
+  const line = row();
+  const b = document.createElement("button");
+  b.id = "play";
+  b.textContent = "播放";
+  line.append(b);
+  b.onclick = () => {
+    if (running) {
+      stop();
+      return;
+    }
+    if (clock >= limit) clock = 0;
+    atEnd = false;
+    last = performance.now();
+    running = true;
+    b.textContent = "暂停";
+    frame = requestAnimationFrame(tick);
+  };
+  extra(line);
+  btn(
+    "重置",
+    () => {
+      clock = 0;
+      atEnd = false;
+    },
+    line,
+  );
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stop();
+});
+function status(...vals) {
+  out.replaceChildren(
+    ...vals.map((text) => {
+      const el = document.createElement("span");
+      el.textContent = text;
+      return el;
+    }),
+  );
+  if ($("seek")) $("seek").value = clock;
+}
+function scene(bounds, width = 360, height = 280, margin = 20) {
+  const x = bounds.map((p) => p[0]),
+    y = bounds.map((p) => p[1]);
+  const x0 = Math.min(...x),
+    x1 = Math.max(...x),
+    y0 = Math.min(...y),
+    y1 = Math.max(...y),
+    scale = Math.min(
+      (width - 2 * margin) / Math.max(0.01, x1 - x0),
+      (height - 2 * margin) / Math.max(0.01, y1 - y0),
+    );
+  const map = ([a, b]) =>
+    [
+      width / 2 + scale * (a - (x0 + x1) / 2),
+      height / 2 - scale * (b - (y0 + y1) / 2),
+    ].map((t) => +t.toFixed(3));
+  let svg = "";
+  function line(ps, color = ice, w = 3, dash = "") {
+    if (ps.length < 2) return;
+    svg += `<polyline points="${ps.map(map).join(" ")}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${dash || "none"}"/>`;
+  }
+  function dot(p, r = 3, c = ice, stroke = "#0c1929", w = 1) {
+    const [a, b] = map(p);
+    svg += `<circle cx="${a}" cy="${b}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="${w}"/>`;
+  }
+  function balls(a, b, r) {
+    dot(a, r * scale, "none", low, 0.9);
+    line([a, b], fog, 1.5);
+    dot(a, 6, ice);
+    dot(b, 6, gold);
+  }
+  return {
+    line,
+    dot,
+    balls,
+    scale,
+    get: () =>
+      `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${svg}</svg>`,
+  };
+}
+const square = (r) => [
+  [-r, -r],
+  [r, r],
+];
+const close = (ps) => [...ps, ps[0]];
+function trace(ps, active, outline = ps) {
+  const s = scene(outline),
+    w = Math.max(2, Math.min(10, s.scale * 0.27));
+  s.line(ps, low, w);
+  s.line(ps.slice(0, active + 1), ice, w);
+  for (const p of ps)
+    s.dot(p, Math.max(1.2, Math.min(3, s.scale * 0.1)), "#0b1828", fog, 0.9);
+  s.dot(ps[active], 5, gold);
+  return s.get();
+}
+function compare() {
+  let bpm = 184;
+  const set = choices(
+    ["276 · 原形", "230 · 过渡", "184 · 三角"],
+    (i) => {
+      bpm = [276, 230, 184][i];
+      input.value = bpm;
+    },
+    2,
+  );
+  const input = slider("等效 BPM", 138, 306, 0.5, bpm, (v) => {
+    bpm = v;
+    set([276, 230, 184].indexOf(v));
+  });
+  player(30, 1.5, 0, (line) =>
+    btn(
+      "下一步",
+      () => {
+        const t = clock % 5;
+        clock =
+          clock >= 30
+            ? 0
+            : clock - t + ([1.5, 3, 4, 5].find((x) => x > t + 1e-7) ?? 5);
+      },
+      line,
+    ),
+  );
+  function panel(b) {
+    const { pts, k, anchor, ball } = beatState(b, clock);
+    const visible = pts.slice(0, 25);
+    let guide = visible.flatMap(([x, y]) => [
+      [x - 1, y - 1],
+      [x + 1, y + 1],
+    ]);
+    const s = scene(guide, 200, 200, 9);
+    s.line(visible, low, Math.min(10, s.scale * 0.4));
+    for (const p of visible) s.dot(p, 2, ice);
+    s.balls(anchor, ball, 1);
+    return `<div><b>${b} BPM</b>${s.get()}<small>${fmt((1.5 * b * 180) / 276)}° / ${fmt((b * 180) / 276)}°</small></div>`;
+  }
+  draw = () => {
+    board.className = "pair";
+    board.innerHTML = panel(276) + panel(bpm);
+    status(
+      `${fmt(clock, 2)} / 30 拍`,
+      `${fmt((clock * 60) / 276)} 秒`,
+      `每组转向 ${fmt(720 - (900 * bpm) / 276)}°`,
+    );
+  };
+}
+function star() {
+  let b = 216;
+  const options = [180, 198, 202.5, 210, 216, 225];
+  const mark = choices(
+    ["楼梯", "十角", "八角", "六角", "五角", "四角"],
+    (i) => {
+      b = options[i];
+      bar.value = b;
+      clock = 1;
+    },
+    4,
+  );
+  const bar = slider("等效 BPM", 180, 230, 0.5, b, (v) => {
+    b = v;
+    clock = 1;
+    mark(options.indexOf(b));
+  });
+  player(1, 0.2, 1, (line) => btn("完整图", () => (clock = 1), line), "绘制");
+  draw = () => {
+    const { pts, n, groups, per } = stairs(b),
+      f = (clock * n) / 2;
+    rate = 2 / n;
+    let j = Math.min(n, Math.floor(f) * 2 + (f % 1 >= 0.75 ? 1 : 0));
+    board.innerHTML = trace(pts, j);
+    status(
+      `${b} BPM`,
+      `${fmt(1.5 * b)}° / ${fmt(0.5 * b)}°`,
+      `每组 ${fmt(per)}°`,
+      groups ? `${n} 步闭合` : b === 180 ? "直行楼梯" : "前 40 步",
+    );
+  };
+}
+function curves() {
+  const options = [
+    ["边数", 3, 24, 1, 6],
+    ["奇数顶点", 5, 23, 2, 5],
+    ["振幅 / °", 5, 50, 1, 24],
+    ["增量 / °", 1, 6, 0.25, 3],
+    ["同向步数", 1, 5, 1, 3],
+    ["瓣数", 3, 12, 1, 6],
+  ];
+  let mode = 2,
+    v = 24;
+  choices(
+    ["正多边形", "星形交叉", "波浪", "卷曲", "蛇形", "花瓣"],
+    (i) => {
+      mode = i;
+      const [name, min, max, step, val] = options[i];
+      bar.previousSibling.textContent = name;
+      v = val;
+      Object.assign(bar, { min, max, step, value: v });
+      clock = 1;
+    },
+    2,
+  );
+  const bar = slider(...options[2], (x) => {
+    v = x;
+    clock = 1;
+  });
+  player(1, 0.2, 1, (line) => btn("完整图", () => (clock = 1), line), "绘制");
+  draw = () => {
+    const { pts, bpms } = equal(mode, v),
+      n = bpms.length;
+    rate = 4 / n;
+    board.innerHTML = trace(pts, Math.floor(clock * n));
+    let a = Math.min(...bpms),
+      b = Math.max(...bpms);
+    status(
+      `${options[mode][0]}：${v}`,
+      `${n} 步`,
+      `${fmt(a)}${b - a > 0.001 ? " – " + fmt(b) : ""} BPM`,
+      "每步 333.33 ms",
+    );
+  };
+}
+function triangleDemo() {
+  let comp = true;
+  choices(["同步补偿", "关闭补偿"], (i) => (comp = !i));
+  player(3, 0.58, 0.6, (line) => {
+    btn(
+      "换轴前",
+      () => {
+        clock = 1.5;
+        atEnd = true;
+      },
+      line,
+    );
+    btn(
+      "换轴后",
+      () => {
+        clock = 1.5;
+        atEnd = false;
+      },
+      line,
+    );
+  });
+  draw = () => {
+    const { phi, anchor, ball, angle, next } = swap(clock, atEnd, comp),
+      s = scene(square(4.9), 360, 294, 9);
+    const ps = triangle.map((p) => rotate(p, phi));
+    s.line(close(ps), low, 12);
+    ps.forEach((p) => s.dot(p, 2.6, ice));
+    s.dot([0, 0], 2, fog);
+    s.line([[0, 0], anchor], fog, 1, "4 4");
+    s.balls(anchor, ball, 1.98);
+    board.innerHTML = s.get();
+    status(
+      `第 ${next ? 5596 : 5593} 砖`,
+      `${fmt(clock)} 拍`,
+      `轨道 ${fmt(phi, 2)}°`,
+      `双球 ${fmt(angle, 2)}°`,
+      comp ? "青色为轴心" : "未补偿 · 换轴时会跳动",
+    );
+  };
+}
+function ten() {
+  let local = false;
+  choices(["屏幕视角", "固定背景"], (i) => (local = !!i));
+  player(80, 2, 0, (line) => {
+    btn(
+      "下一瓣",
+      () => (clock = clock === 80 ? 0 : 10 * (Math.floor(clock / 10) + 1)),
+      line,
+    );
+    btn("80 拍终点", () => (clock = 80), line);
+  });
+  draw = () => {
+    let { phi, anchor, ball, group } = wheel(clock, local),
+      s = scene(square(7.6), 360, 314, 8);
+    for (let i = 0; i < 10; i++) {
+      const ps = petal.map((p) => rotate(p, phi - i * 36));
+      s.line(ps, low, 5);
+      for (let j of [5, 15]) s.dot(ps[j], 3, "#0b1929", fog);
+    }
+    s.line(
+      petal.map((p) => rotate(p, phi - group * 36)),
+      ice,
+      2.6,
+    );
+    s.dot(petal[0], 9, "none", pink, 2);
+    s.balls(anchor, ball, 1);
+    board.innerHTML = s.get();
+    status(
+      `${fmt(clock, 2)} / 80 拍`,
+      `完成 ${Math.floor(clock / 10)} 组`,
+      local ? "背景锁定" : `背景 ${fmt(phi, 2)}°`,
+      clock === 80 ? (local ? "仅走 8 瓣" : "回到起点") : "粉圈为初始位置",
+    );
+  };
+}
+function flake() {
+  let n = 8,
+    h = [
+      22.5, 22.5, -22.5, -45, -45, -150, -157.5, -30, 15, 45, 45, 22.5, 45, 45,
+    ],
+    ix = 6;
+  const ns = slider("瓣数", 3, 16, 1, n, (v) => (n = v));
+  const pick = slider("半瓣第几段", 1, 14, 1, ix + 1, (v) => {
+    ix = v - 1;
+    angle.value = h[ix];
+  });
+  const angle = slider(
+    "相对向下 / °",
+    -180,
+    180,
+    0.5,
+    h[ix],
+    (v) => (h[ix] = v),
+  );
+  btn("恢复霜翎", () => {
+    h = [
+      22.5, 22.5, -22.5, -45, -45, -150, -157.5, -30, 15, 45, 45, 22.5, 45, 45,
+    ];
+    n = 8;
+    ns.value = n;
+    ix = 6;
+    pick.value = 7;
+    angle.value = h[ix];
+  });
+  draw = () => {
+    const { petals, part } = snow(n, h),
+      s = scene(petals.flat(), 360, 316, 12);
+    for (let i = n - 1; i >= 0; i--) {
+      const a = petals[i];
+      s.line(a, i ? low : ice, Math.max(2, s.scale * 0.37));
+      s.dot(a[14], 3, gold);
+      for (const j of [13 - ix, 14 + ix]) s.line(a.slice(j, j + 2), pink, 3);
+    }
+    board.innerHTML = s.get();
+    status(
+      `${n} 瓣 × 28 步`,
+      `半瓣第 ${ix + 1} 段`,
+      `${h[ix]}°`,
+      dist(part.at(-1), petals[1][0]) < 1e-6 ? "接缝闭合" : "未闭合",
+    );
+  };
+}
+({ compare, star, curves, triangle: triangleDemo, wheel: ten, snow: flake })[
+  document.body.dataset.demo
+]();
+draw();
+
+})();
+</script></body></html>

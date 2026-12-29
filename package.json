@@ -1,0 +1,18 @@
+{
+  "name": "adofai-track-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "可离线的 ADOFAI 轨道设计知识库",
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node tests/check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "marked": "15.0.12"
+  }
+}
